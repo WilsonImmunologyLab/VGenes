@@ -1,88 +1,83 @@
 <!DOCTYPE html>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
-
+<html lang="en">
 <head>
-
-<meta charset="utf-8">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="generator" content="pandoc" />
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="author" content="Lei Li lel4003@med.cornell.edu" />
-
-<meta name="date" content="2021-11-10" />
-
-<title>VGenes, an integrated graphical tool for efficient, comprehensive and multimodal analyses of massive B-cell repertoire sequences</title>
-<link rel="icon" type="image/x-icon" href="logo.ico"/>
-<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
-<link rel="stylesheet" type="text/css" href="css/style.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · VGenes</title>
+  <meta name="description" content="Questions and comments about VGenes.">
+  <meta name="author" content="Wilson Lab, Weill Cornell Medicine">
+  <meta property="og:title" content="Contact · VGenes">
+  <meta property="og:description" content="Questions and comments about VGenes.">
+  <meta property="og:image" content="https://wilsonimmunologylab.github.io/VGenes/img/logo.png">
+  <link rel="icon" type="image/x-icon" href="logo.ico">
+  <script>
+    // Apply the saved (or system) colour theme before the page paints
+    (function () {
+      try {
+        var t = localStorage.getItem("vg-theme");
+        if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
 </head>
-
 <body>
 
+  <!-- Site-wide banner: keep it on every page so users who cannot install or open VGenes always find the fix -->
+  <a class="help-banner" href="troubleshooting.html">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/></svg>
+    <strong>VGenes won't install or open?</strong>
+    <span>Most problems are fixed with a single command.</span>
+    <span class="help-banner__cta">See the fix &rarr;</span>
+  </a>
 
-<div class="navbox">
-<ul class="nav">
-  <li><a href="index.html">About</a></li>
-  <li><a href="install.html">Install</a></li>
-  <li><a href="tutorial.html">Tutorial</a></li>
-  <li><a class="active" href="contact.html">Contact</a></li>
-  <li><a href="https://github.com/WilsonImmunologyLab/VGenes">Github Page</a></li>
-</ul>
-</div>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="img/logo.png" alt="">VGenes</a>
+      <nav class="nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="install.html">Install</a>
+      <a href="troubleshooting.html" class="nav-help"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z"/></svg> Troubleshooting</a>
+      <a href="tutorial.html">Tutorial</a>
+      <a href="contact.html" class="active" aria-current="page">Contact</a>
+      <a href="https://github.com/WilsonImmunologyLab/VGenes" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg> GitHub</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme"><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.79C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,6.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17M12,22L9.59,18.56C10.33,18.83 11.14,19 12,19C12.82,19 13.63,18.83 14.37,18.56L12,22Z"/></svg></button>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"/></svg></button>
+    </div>
+  </header>
 
-<div class="row">
+  <main>
+    <div class="container">
 
-  <div class="col s12 m3">
-    <div class="table cover">
-      <div class="cover-card table-cell table-middle">
-        <div class="center">
-          <img class="logo" src="img/logo.png">
+      <h1 class="page-title">Contact</h1>
+      <div class="cards cards--2">
+        <div class="card">
+          <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z"/></svg> Questions and comments</h3>
+          <p>Please email <a href="mailto:pcw4001@med.cornell.edu">Patrick Wilson</a> or <a href="mailto:lel4003@med.cornell.edu">Lei Li</a> with any questions about the software.</p>
         </div>
-        
-        <span class="author_name">VGenes, an integrated graphical platform for multimodal analyses of B and T cell receptor repertoire</span>
-        <span class="author_bio">Wilson Lab</span>
-        <span class="author_job">Weill Cornell Medicine</span>
+        <div class="card">
+          <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg> Bugs and source code</h3>
+          <p>Found a bug or have a feature request? Open an issue on <a href="https://github.com/WilsonImmunologyLab/VGenes/issues" target="_blank" rel="noopener">GitHub Issues</a>. All the source code is on <a href="https://github.com/WilsonImmunologyLab/VGenes" target="_blank" rel="noopener">GitHub</a>.</p>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <div class="col s12 m9">
-    <div class="post-listing">
-    <div id="post">
-        <div class="box" style="float: left;">
-          <h1>Questions and/or Comments</h1>
-          <p>
-            Please e-mail <a href="mailto:pcw4001@med.cornell.edu" style="color: green;"> Patrick Wilson</a> or <a href="mailto:lel4003@med.cornell.edu" style="color: green;">Lei Li</a> with any questions about the software. 
-          </p>
-          <h1>Github Page</h1>
-          All the source code are available on <a href="index.html" target="_blank" style="color: green;">Github Page</a>
-        </div>
-        <div class="box" style="float: right; width: 500px;padding-top: 30px;">
-          <img src="img/logo1.png">
-          <img src="img/logo.jpeg">
-        </div>
+      <div class="logo-panel" style="margin-top:32px">
+        <img src="img/logo1.png" alt="UChicago Medicine, Department of Medicine" loading="lazy">
+        <img src="img/logo.jpeg" alt="Weill Cornell Medicine" loading="lazy">
+      </div>
 
     </div>
-    <img src="https://badges.toozhao.com/badges/01FM322FXTPCY4F15YQJT0J075/green.svg" />
-  </div>
-</div>
+  </main>
 
-
-
-
-<!-- dynamically load mathjax for compatibility with self-contained -->
-<script>
-  (function () {
-    var script = document.createElement("script");
-    script.type = "text/javascript";
-    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
-    document.getElementsByTagName("head")[0].appendChild(script);
-  })();
-</script>
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; Wilson Lab, Weill Cornell Medicine</span>
+      <span><a href="troubleshooting.html">Installation help</a> · <a href="https://github.com/WilsonImmunologyLab/VGenes/issues" target="_blank" rel="noopener">Report an issue</a> · <a href="https://github.com/WilsonImmunologyLab/VGenes" target="_blank" rel="noopener">Source code</a></span>
+      <img src="https://badges.toozhao.com/badges/01FM322FXTPCY4F15YQJT0J075/green.svg" alt="visitor counter" loading="lazy">
+    </div>
+  </footer>
 
 </body>
 </html>

@@ -1,99 +1,133 @@
 <!DOCTYPE html>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
-
+<html lang="en">
 <head>
-
-<meta charset="utf-8">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="generator" content="pandoc" />
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="author" content="Lei Li lel4003@med.cornell.edu" />
-
-<meta name="date" content="2021-11-10" />
-
-<title>VGenes, an integrated graphical tool for efficient, comprehensive and multimodal analyses of massive B-cell repertoire sequences</title>
-<link rel="icon" type="image/x-icon" href="logo.ico"/>
-
-<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
-<link rel="stylesheet" type="text/css" href="css/style.css">
-
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VGenes</title>
+  <meta name="description" content="VGenes, an integrated graphical platform for multimodal analyses of B and T cell receptor repertoires.">
+  <meta name="author" content="Wilson Lab, Weill Cornell Medicine">
+  <meta property="og:title" content="VGenes">
+  <meta property="og:description" content="VGenes, an integrated graphical platform for multimodal analyses of B and T cell receptor repertoires.">
+  <meta property="og:image" content="https://wilsonimmunologylab.github.io/VGenes/img/logo.png">
+  <link rel="icon" type="image/x-icon" href="logo.ico">
+  <script>
+    // Apply the saved (or system) colour theme before the page paints
+    (function () {
+      try {
+        var t = localStorage.getItem("vg-theme");
+        if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
 </head>
-
 <body>
 
-<div class="navbox">
-<ul class="nav">
-  <li><a class="active" href="index.html">About</a></li>
-  <li><a href="install.html">Install</a></li>
-  <li><a href="tutorial.html">Tutorial</a></li>
-  <li><a href="contact.html">Contact</a></li>
-  <li><a href="https://github.com/WilsonImmunologyLab/VGenes">Github Page</a></li>
-</ul>
-</div>
+  <!-- Site-wide banner: keep it on every page so users who cannot install or open VGenes always find the fix -->
+  <a class="help-banner" href="troubleshooting.html">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/></svg>
+    <strong>VGenes won't install or open?</strong>
+    <span>Most problems are fixed with a single command.</span>
+    <span class="help-banner__cta">See the fix &rarr;</span>
+  </a>
 
-<div class="row">
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="img/logo.png" alt="">VGenes</a>
+      <nav class="nav" aria-label="Main">
+      <a href="index.html" class="active" aria-current="page">About</a>
+      <a href="install.html">Install</a>
+      <a href="troubleshooting.html" class="nav-help"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z"/></svg> Troubleshooting</a>
+      <a href="tutorial.html">Tutorial</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://github.com/WilsonImmunologyLab/VGenes" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg> GitHub</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme"><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.79C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,6.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17M12,22L9.59,18.56C10.33,18.83 11.14,19 12,19C12.82,19 13.63,18.83 14.37,18.56L12,22Z"/></svg></button>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"/></svg></button>
+    </div>
+  </header>
 
-  <div class="col s12 m3">
-    <div class="table cover">
-      <div class="cover-card table-cell table-middle">
-        <div class="center">
-          <img class="logo" src="img/logo.png">
+  <main>
+    <div class="container">
+
+      <section class="hero">
+        <div class="hero__text">
+          <h1>VGenes</h1>
+          <p class="hero__tagline">An integrated graphical platform for multimodal analyses of B and T cell receptor repertoires.</p>
+          <p>Annotate, explore, select and clone antibodies from massive single-cell and bulk BCR/TCR datasets, all through a graphical interface with no coding required.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="install.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg> Download VGenes</a>
+            <a class="btn" href="tutorial.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 2L14 6.5V17.5L19 13V2M6.5 5C4.55 5 2.45 5.4 1 6.5V21.16C1 21.41 1.25 21.66 1.5 21.66C1.6 21.66 1.65 21.59 1.75 21.59C3.1 20.94 5.05 20.5 6.5 20.5C8.45 20.5 10.55 20.9 12 22C13.35 21.15 15.8 20.5 17.5 20.5C19.15 20.5 20.85 20.81 22.25 21.56C22.35 21.61 22.4 21.59 22.5 21.59C22.75 21.59 23 21.34 23 21.09V6.5C22.4 6.05 21.75 5.75 21 5.5V19C19.9 18.65 18.7 18.5 17.5 18.5C15.8 18.5 13.35 19.15 12 20V6.5C10.55 5.4 8.45 5 6.5 5Z"/></svg> Tutorial</a>
+            <a class="btn" href="https://github.com/WilsonImmunologyLab/VGenes" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg> GitHub</a>
+          </div>
+          <p class="hero__meta">Latest: <strong>v1.2.0</strong> for macOS, <strong>v1.1.0</strong> for Windows · Wilson Lab, Weill Cornell Medicine</p>
         </div>
-        
-        <span class="author_name">VGenes, an integrated graphical platform for multimodal analyses of B and T cell receptor repertoire</span>
-        <span class="author_bio">Wilson Lab</span>
-        <span class="author_job">Weill Cornell Medicine</span>
+        <div class="hero__logo"><img src="img/logo.png" alt="VGenes logo"></div>
+      </section>
+
+      <div class="callout callout--warn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/></svg>
+        <div class="callout__body">
+          <p class="callout__title">Installed VGenes but it won't open?</p>
+          <p>On macOS you may see <em>"VGenes is damaged and can't be opened"</em>; on Windows, <em>"Windows protected your PC"</em>. This is expected for apps downloaded from the internet and takes one minute to fix.</p>
+          <a class="btn btn-warn" href="troubleshooting.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z"/></svg> Open the troubleshooting guide</a>
+        </div>
       </div>
+
+      <h2>What VGenes does</h2>
+      <div class="cards">
+        <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,3C7.58,3 4,4.79 4,7C4,9.21 7.58,11 12,11C16.42,11 20,9.21 20,7C20,4.79 16.42,3 12,3M4,9V12C4,14.21 7.58,16 12,16C16.42,16 20,14.21 20,12V9C20,11.21 16.42,13 12,13C7.58,13 4,11.21 4,9M4,14V17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17V14C20,16.21 16.42,18 12,18C7.58,18 4,16.21 4,14Z"/></svg> Import &amp; annotate</h3><p>10x Genomics VDJ (Cell Ranger), FASTA, SEQ, IgBlast, IMGT, CSV and VGenes databases. BCR and TCR, human and mouse.</p></div>
+        <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9,12C3.9,10.29 5.29,8.9 7,8.9H11V7H7A5,5 0 0,0 2,12A5,5 0 0,0 7,17H11V15.1H7C5.29,15.1 3.9,13.71 3.9,12M8,13H16V11H8V13M17,7H13V8.9H17C18.71,8.9 20.1,10.29 20.1,12C20.1,13.71 18.71,15.1 17,15.1H13V17H17A5,5 0 0,0 22,12A5,5 0 0,0 17,7Z"/></svg> Multimodal integration</h3><p>Link V(D)J sequences with transcriptome clusters, surface proteins, antigen-probe binding and serology.</p></div>
+        <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22,21H2V3H4V19H6V10H10V19H12V6H16V19H18V14H22V21Z"/></svg> Graphical statistics</h3><p>Pie, bar, box and scatter charts, heatmaps, V(D)J combination heatmaps, Sankey diagrams, word clouds and sequence logos.</p></div>
+        <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3,3H9V7H3V3M15,10H21V14H15V10M15,17H21V21H15V17M13,13H7V18H13V20H7L5,20V9H7V11H13V13Z"/></svg> Clonal &amp; mutational analysis</h3><p>Clone identification, public clones, Ig phylogeny (RAxML, IgPhyML) and SHM load per region.</p></div>
+        <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14,12V19.88C14.04,20.18 13.94,20.5 13.71,20.71C13.32,21.1 12.69,21.1 12.3,20.71L10.29,18.7C10.06,18.47 9.96,18.16 10,17.87V12H9.97L4.21,4.62C3.87,4.19 3.95,3.56 4.38,3.22C4.57,3.08 4.78,3 5,3V3H19V3C19.22,3 19.43,3.08 19.62,3.22C20.05,3.56 20.13,4.19 19.79,4.62L14.03,12H14Z"/></svg> Antibody candidate selection</h3><p>Combine any criteria, pair heavy and light chains, remove doublets and sample candidates.</p></div>
+        <div class="card"><h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5,19A1,1 0 0,0 6,20H18A1,1 0 0,0 19,19C19,18.79 18.93,18.59 18.82,18.43L13,8.35V4H11V8.35L5.18,18.43C5.07,18.59 5,18.79 5,19M6,22A3,3 0 0,1 3,19C3,18.4 3.18,17.84 3.5,17.37L9,7.81V6A1,1 0 0,1 8,5V4A2,2 0 0,1 10,2H14A2,2 0 0,1 16,4V5A1,1 0 0,1 15,6V7.81L20.5,17.37C20.82,17.84 21,18.4 21,19A3,3 0 0,1 18,22H6Z"/></svg> Antibody cloning</h3><p>Check J-ends and reading frames, then export sequences ready for Gibson AbVec, HT-AbVec or AbVec classic.</p></div>
+      </div>
+
+      <h2>Overview</h2>
+      <p>Diversity of B cell receptor (BCR) genes brings about the production of antigen-specific antibodies for a variety of antigens, laying the foundation of adaptive immunity. Single-cell sequencing has enabled large-scale BCR profiling at single-cell resolution, together with each cell's genotype and phenotype, allowing efficient antibody screening and in-depth study of immune mechanisms. However, the rapidly growing depth and breadth of BCR sequencing data challenge data processing and interpretation.</p>
+      <p>VGenes is a graphical, integrative tool for BCR analysis that enables multimodal analysis of BCR genes along with their genotype and phenotype profiles (for example transcriptome expression, surface protein expression and antigen-probe binding). VGenes seamlessly connects BCR sequences with antibody cloning and characterization, and integrates graphical statistics, clonal analysis, Ig phylogeny and mutation analysis to help users select antibody candidates from massive B cell populations. We demonstrated the efficient selection of Spike-specific antibody candidates from a large B cell dataset of COVID-19 infected subjects using VGenes.</p>
+      <img class="shot shot--plain" src="img/GraphicalAbstract.png" alt="VGenes graphical abstract" loading="lazy">
+
+      <h2>System structure of VGenes</h2>
+      <p>VGenes connects BCR sequences with experimental characterization, helping immunologists investigate BCR diversity and locate antigen-specific candidates in a massive B cell population. All interactions, including information display, function activation and input/output, happen through a graphical user interface, which keeps the learning cost low. On top of the GUI, VGenes implements a comprehensive collection of BCR-specific functions: single-cell BCR annotation, graphical statistics of B cell populations, heavy and light chain matching, mutational, clonal and phylogenetic analysis, and antibody cloning. VGenes accepts multiple input formats, so it works with a wide range of data resources and existing BCR tools and datasets.</p>
+      <img class="shot shot--plain" src="img/Overall.png" alt="System structure of VGenes" loading="lazy">
+
+      <h2>Release history</h2>
+      <table>
+        <thead><tr><th>Date</th><th>Version</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>2026</td><td><a href="https://github.com/WilsonImmunologyLab/VGenes/releases/tag/v1.2.0" target="_blank" rel="noopener">v1.2.0</a></td><td>Latest release (macOS)</td></tr>
+          <tr><td>May 12, 2025</td><td><a href="https://github.com/WilsonImmunologyLab/VGenes/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0</a></td><td>Feature update</td></tr>
+          <tr><td>Oct 28, 2024</td><td><a href="https://github.com/WilsonImmunologyLab/VGenes/releases/tag/v1.0.1" target="_blank" rel="noopener">v1.0.1</a></td><td>Bug-fix release</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Earlier releases</summary>
+        <table>
+          <tbody>
+            <tr><td>Mar 12, 2024</td><td><a href="https://github.com/WilsonImmunologyLab/VGenes/releases/tag/Pre-release4" target="_blank" rel="noopener">v1.0.0-epsilon</a> (feature update)</td></tr>
+            <tr><td>May 20, 2022</td><td><a href="https://github.com/WilsonImmunologyLab/VGenes/releases/tag/Pre-release3" target="_blank" rel="noopener">v1.0.0-delta</a></td></tr>
+            <tr><td>Mar 24, 2022</td><td><a href="https://github.com/WilsonImmunologyLab/VGenes/releases/tag/Pre-release2" target="_blank" rel="noopener">v1.0.0-gamma</a></td></tr>
+            <tr><td>Jan 20, 2022</td><td><a href="https://github.com/WilsonImmunologyLab/VGenes/releases/tag/Pre-release1" target="_blank" rel="noopener">v1.0.0-beta</a></td></tr>
+            <tr><td>Nov 10, 2021</td><td><a href="https://github.com/WilsonImmunologyLab/VGenes/releases/tag/Pre-release" target="_blank" rel="noopener">v1.0.0-alpha</a></td></tr>
+          </tbody>
+        </table>
+      </details>
+      <p>All releases are on <a href="https://github.com/WilsonImmunologyLab/VGenes/releases" target="_blank" rel="noopener">GitHub Releases</a>. VGenes is written in Python 3; the source code is on <a href="https://github.com/WilsonImmunologyLab/VGenes" target="_blank" rel="noopener">GitHub</a>.</p>
+
     </div>
-  </div>
+  </main>
 
-  <div class="col s12 m9">
-    <div class="post-listing">
-      <div id="post">
-        <h1>VGenes, an integrated graphical tool for efficient, comprehensive and multimodal analyses of massive B-cell repertoire sequences</h1>
-        <p>
-          Diversities of B cell receptor (BCR) Genes bring about the production of antigen-specific antibodies for a variety of antigens, laying the foundation of adaptive immunity. Single cell sequencing advances have enabled large-scale BCR gene profiling under single cell resolution and simultaneous investigation of BCR sequencing alongside single cell genotype and phenotypes, allowing efficient screening of antibodies and in-depth study of immune mechanism. However, rapid growing of both depth and width of BCR sequencing data proposed challenges to data process and interpretation. Here, we propose VGenes, a graphical and integrative tool for BCR analysis, enabling multimodal analysis of BCR genes along with their genotype/phenotype profiling (e.g. transcriptome expression, surface protein expression, antigen probe binding, and etc.). VGenes seamlessly connects BCR sequences with antibody cloning and characterization, integrates graphical statistical analysis, clonal analysis, Ig phenology analysis, mutation analysis, aiming to help users to select antibody candidates from massive B cells efficiently. We demonstrated the efficient selection of Spike-specific antibody candidates from a massive B cell dataset of COVID-19 infected subjects using VGenes.
-        </p>
-        <img src="img/GraphicalAbstract.png" style="margin: auto; width: 1200px;"/>
-
-        <h2>Updates</h2>
-        <div>
-          <p><b>May,12,2025</b> VGenes-v1.1.0 version is released. This is a Function update release. See <a href='https://github.com/WilsonImmunologyLab/VGenes/releases/tag/v1.1.0' target="_blank" style="color: green;">here</a> for details.</p>
-          <p><b>Oct,28,2024</b> VGenes-v1.0.1 version is released. This is a BUG-fix release. See <a href='https://github.com/WilsonImmunologyLab/VGenes/releases/tag/v1.0.1' target="_blank" style="color: green;">here</a> for details.</p>
-          <p><b>Mar,12,2024</b> VGenes-v1.0.0-epsilon version is released. This is a Function update release. See <a href='https://github.com/WilsonImmunologyLab/VGenes/releases/tag/Pre-release4' target="_blank" style="color: green;">here</a> for details.</p>
-          <p><b>May,20,2022</b> VGenes-v1.0.0-delta version is released. See <a href='https://github.com/WilsonImmunologyLab/VGenes/releases/tag/Pre-release3' target="_blank" style="color: green;">here</a> for details.</p>
-          <p><b>Mar,24,2022</b> VGenes-v1.0.0-gamma version is released. See <a href='https://github.com/WilsonImmunologyLab/VGenes/releases/tag/Pre-release2' target="_blank" style="color: green;">here</a> for details.</p>
-          <p><b>Jan,20,2022</b> VGenes-v1.0.0-beta version is released. See <a href='https://github.com/WilsonImmunologyLab/VGenes/releases/tag/Pre-release1' target="_blank" style="color: green;">here</a> for details.</p>
-          <p><b>Nov,10,2021</b> VGenes-v1.0.0-alpha version is released. See <a href='https://github.com/WilsonImmunologyLab/VGenes/releases/tag/Pre-release' target="_blank" style="color: green;">here</a> for details.</p>
-        </div>
-        <h2>Github Page</h2>
-        VGenes is developed using Python 3. All the source code are available on <a href="https://github.com/WilsonImmunologyLab/VGenes" target="_blank" style="color: green;">Github Page</a>
-
-        <h2>System structure of Librator</h2>
-        <p>VGenes seamlessly connects BCR sequences with experimental characterization, helps immunologists to investigate BCR diversities and locate antigen-specific candidates from a massive B cell population. All the human-computer interactions of VGenes, for example, information display, function activation and user input/output, are completed through its graphical user interfaces (GUI), which highly reduces the learning cost to immunologists and is user-friendly. Based on the GUI, VGenes implemented a comprehensive collection of BCR-specific-functions, for example, single cell BCR annotation, graphical statistic of B cell population, matching of heavy and light chains, mutational, clonal and phylogenic analysis of BCR genes, and antibody cloning, aiming to help immunologists making biological conclusions and decisions more efficiently. Furthermore, VGenes accepts multiple input formats, allowing wider range of data resources and enabling better compatibility with existing BCR tools and datasets. We tested VGenes in our lab and believe it will be helpful for the B cell research community.</p>
-        <img src="img/Overall.png" style="margin: auto; "/>
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; Wilson Lab, Weill Cornell Medicine</span>
+      <span><a href="troubleshooting.html">Installation help</a> · <a href="https://github.com/WilsonImmunologyLab/VGenes/issues" target="_blank" rel="noopener">Report an issue</a> · <a href="https://github.com/WilsonImmunologyLab/VGenes" target="_blank" rel="noopener">Source code</a></span>
+      <img src="https://badges.toozhao.com/badges/01FM322FXTPCY4F15YQJT0J075/green.svg" alt="visitor counter" loading="lazy">
     </div>
-    <img src="https://badges.toozhao.com/badges/01FM322FXTPCY4F15YQJT0J075/green.svg" />
-  </div>
-  </div>
-</div>
-
-
-
-
-<!-- dynamically load mathjax for compatibility with self-contained -->
-<script>
-  (function () {
-    var script = document.createElement("script");
-    script.type = "text/javascript";
-    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
-    document.getElementsByTagName("head")[0].appendChild(script);
-  })();
-</script>
+  </footer>
 
 </body>
 </html>

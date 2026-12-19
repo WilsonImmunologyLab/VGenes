@@ -1,335 +1,184 @@
 <!DOCTYPE html>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
-
+<html lang="en">
 <head>
-
-<meta charset="utf-8">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="generator" content="pandoc" />
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="author" content="Lei Li lel4003@med.cornell.edu" />
-
-<meta name="date" content="2021-11-10" />
-
-<title>VGenes, an integrated graphical tool for efficient, comprehensive and multimodal analyses of massive B-cell repertoire sequences</title>
-<link rel="icon" type="image/x-icon" href="logo.ico"/>
-<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
-<link rel="stylesheet" type="text/css" href="css/style.css">
-<style>
-.title {
-  background: #f0fbeb;
-  border: 1px solid #9bdf70;
-  border-radius: 5px;
-  display:block;
-  width: 90%;
-  padding-left: 10px;
-  padding-top: 5px;
-  padding-bottom: 5px;
-}
-
-.title0 {
-  background: #A6CDE7;
-  border-radius: 0px;
-  display:block;
-  width: 90%;
-  padding: 12px;
-  padding-left: 25px;
-  border: 3px solid black;
-}
-
-.download {
-  border-radius: 3px;
-  padding: 12px;
-  padding-left: 25px;
-  border: 0px;
-  font-size:120%;
-  display: inline;
-}
-
-.mac {
-  background: #A6CDE7;
-} 
-
-.mac:hover {
-  background: #71A9C9;
-}
-
-.windows {
-  background: #4DAF4A;
-}
-
-.windows:hover {
-  background: #388E33;
-}
-
-.user {
-  margin-top: 50px;
-  background: #FECEA8;
-} 
-
-.user:hover {
-  background: #808A87;
-}
-</style>
-
-
-
-
-<script type="text/javascript"> 
-function showorhide(id)  
-{  
-  var mychar = document.getElementById(id).style.display;
-  if (mychar == "none") 
-  {
-    document.getElementById(id).style.display ="block";  
-  }
-  else
-  {
-    document.getElementById(id).style.display ="none";
-  }
-}
-</script> 
-
-<style type="text/css">
-  div.MysourceCode {
-    background-color: black; 
-    font-family: "Lucida Console", Monaco, monospace; 
-    color: #66FF00; 
-    font-weight: bold;
-    font-size: 15px;
-    border:2px solid #a1a1a1;
-    border-radius:10px;
-  }
-  div.MysourceCode p {
-    margin-left: 20px;
-    margin-top: 5px;
-    margin-bottom: 5px;
-  }
-</style>
-
-<script type="text/javascript">
-$(document).ready(function(){
-  $('.title0').click(function(){
-    var father = $(this).parent('li');
-    var display = father.children(".mycontent").css('display');
-    if(display == 'none'){
-      father.children(".mycontent").css('display','block');
-    } else {
-      father.children(".mycontent").css('display','none');
-    }
-  });
-
-  $('.title0').click()
-});
-
-function messageFunction(){
-  alert("If you fail to install or open VGenes later, please come back and click the yellow rect for solution!");
-}
-</script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install · VGenes</title>
+  <meta name="description" content="Download and install VGenes on macOS or Windows.">
+  <meta name="author" content="Wilson Lab, Weill Cornell Medicine">
+  <meta property="og:title" content="Install · VGenes">
+  <meta property="og:description" content="Download and install VGenes on macOS or Windows.">
+  <meta property="og:image" content="https://wilsonimmunologylab.github.io/VGenes/img/logo.png">
+  <link rel="icon" type="image/x-icon" href="logo.ico">
+  <script>
+    // Apply the saved (or system) colour theme before the page paints
+    (function () {
+      try {
+        var t = localStorage.getItem("vg-theme");
+        if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
 </head>
-
 <body>
 
+  <!-- Site-wide banner: keep it on every page so users who cannot install or open VGenes always find the fix -->
+  <a class="help-banner" href="troubleshooting.html">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/></svg>
+    <strong>VGenes won't install or open?</strong>
+    <span>Most problems are fixed with a single command.</span>
+    <span class="help-banner__cta">See the fix &rarr;</span>
+  </a>
 
-<div class="navbox">
-<ul class="nav">
-  <li><a href="index.html">About</a></li>
-  <li><a class="active" href="install.html">Install</a></li>
-  <li><a href="tutorial.html">Tutorial</a></li>
-  <li><a href="contact.html">Contact</a></li>
-  <li><a href="https://github.com/WilsonImmunologyLab/VGenes">Github Page</a></li>
-</ul>
-</div>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="img/logo.png" alt="">VGenes</a>
+      <nav class="nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="install.html" class="active" aria-current="page">Install</a>
+      <a href="troubleshooting.html" class="nav-help"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z"/></svg> Troubleshooting</a>
+      <a href="tutorial.html">Tutorial</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://github.com/WilsonImmunologyLab/VGenes" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg> GitHub</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme"><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.79C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,6.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17M12,22L9.59,18.56C10.33,18.83 11.14,19 12,19C12.82,19 13.63,18.83 14.37,18.56L12,22Z"/></svg></button>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"/></svg></button>
+    </div>
+  </header>
 
-<div class="row">
+  <main>
+    <div class="container">
 
-  <div class="col s12 m3">
-    <div class="table cover">
-      <div class="cover-card table-cell table-middle">
-        <div class="center">
-          <img class="logo" src="img/logo.png">
+      <h1 class="page-title">Download VGenes</h1>
+
+      <div class="callout callout--warn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/></svg>
+        <div class="callout__body">
+          <p class="callout__title">If VGenes fails to install or open, come back to this site.</p>
+          <p>macOS and Windows block apps downloaded from the internet the first time you open them. The fix takes one minute.</p>
+          <a class="btn btn-warn" href="troubleshooting.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z"/></svg> Troubleshooting guide</a>
         </div>
-        
-        <span class="author_name">VGenes, an integrated graphical platform for multimodal analyses of B and T cell receptor repertoire</span>
-        <span class="author_bio">Wilson Lab</span>
-        <span class="author_job">Weill Cornell Medicine</span>
       </div>
-    </div>
-  </div>
 
-  <div class="col s12 m9">
-    <div class="post-listing">
-      <div id="post">
-        <article class="post-content">
-          <h1>Download VGenes</h1>
-          
-          <a href="https://github.com/WilsonImmunologyLab/VGenes/releases/download/v1.1.0/VGenes.dmg" target="_blank">
-            <div class = 'download mac' onclick="messageFunction()">
-              <img src="./img/mac.png" style="width: 23px;"> 
-              <p style="margin-left: 80px; margin-right: 80px; display: inline;">Download for Mac (v.1.1.0)</p>
-            </div>
-          </a>
-          </br>
-          </br>
+      <div class="cards cards--2">
+        <div class="card" data-os-card="mac">
+          <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M13,3.5C13.73,2.67 14.94,2.04 15.94,2C16.07,3.17 15.6,4.34 14.9,5.19C14.21,6.05 13.07,6.72 11.95,6.63C11.8,5.5 12.36,4.32 13,3.5Z"/></svg> macOS <span class="os-badge">Your system</span></h3>
+          <div class="dl-stack">
+            <a class="btn btn-primary btn-block js-download" href="https://github.com/WilsonImmunologyLab/VGenes/releases/download/v1.2.0/VGenes.dmg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg> Download for Mac (v1.2.0)</a>
+            <a class="btn btn-block js-download" href="https://github.com/WilsonImmunologyLab/VGenes/releases/download/v1.1.0/VGenes.dmg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg> Download for Mac (v1.1.0)</a>
+          </div>
+          <p class="muted" style="margin-top:8px">v1.2.0 is the newest version. If it does not work on your Mac, try v1.1.0.</p>
 
-          <a href="https://github.com/WilsonImmunologyLab/VGenes/releases/download/v1.2.0/VGenes.dmg" target="_blank">
-            <div class = 'download mac' onclick="messageFunction()">
-              <img src="./img/mac.png" style="width: 23px;"> 
-              <p style="margin-left: 80px; margin-right: 80px; display: inline;">Download for Mac (v.1.2.0)</p>
-            </div>
-          </a>
-          </br>
-          </br>
-          
-          <a href="https://github.com/WilsonImmunologyLab/VGenes/releases/download/v1.1.0/VGenes.zip" target="_blank">
-            <div class = 'download windows' onclick="messageFunction()">
-              <img src="./img/windows.png" style="width: 23px;">
-              <p style="margin-left: 80px; margin-right: 113px; display: inline;">Download for Windows</p>
-            </div>
-          </a>
-          
-          <ul style="margin-top: 50px; list-style-type: none; margin-left: 0px; padding-left: 0px;">
-            <li style="margin-left: 0px;">
-              <h3 class = 'title0' style="background: yellow; color: black;"> 
-                <img src="./img/warning.png" style="width: 23px;"> 
-                <p style="margin-left: 30px; display: inline;"> Click here if you fail to install or open VGenes!</p>
-              </h3>
-              <div class='mycontent' style="margin-left: 5%; width: 80%; ">
-                <div class="section level1">
-                    <h3 class = 'title0' style="border: none; width: 100%;"> <img src="./img/mac.png" style="width: 23px;"> <p style="margin-left: 30px; display: inline;">MAC OS</p></h3>
-                    <p>You may see this when you try to open VGenes under MacOS:</p>
-                    <img src="img/error2.png" style="width: 35%;"> or <img src="img/error3.png" style="width: 15%;"><br>
-                    <span>Don't worry, please just click "Cancel" and then open your terminal (click <a href="https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac" target="_blank" style="color: green;">here</a> for how to open terminal), and then type
-                      <div class="MysourceCode">
-                        <p>xattr -cr /Applications/VGenes.app</p>
-                      </div>
-                    Then your VGenes will be working.
-                    If you see: <div class="MysourceCode">
-                        <p>xattr: [Errno 13] Permission denied: '/Applications/VGenes.app/Contents/Resources/tcl8/8.6/tdbc/sqlite3-1.0.6.tm'</p>
-                      </div>
-                      please try:<div class="MysourceCode"><p>sudo xattr -cr /Applications/VGenes.app</p></div> and type your password.
-
-                    </span>
-                    <h3 class = 'title0' style="border: none; background: #4DAF4A; width: 100%;"> <img src="./img/windows.png" style="width: 21px;"><p style="margin-left: 30px; display: inline;">Windows 10</p></h3>
-                    <p>For windows users, your system may notify you that this App is downloaded from internet and not safe. Please follow these instructions:</p>
-                    <img src="img/Win1.png" style="width: 20%;"> then <img src="img/Win2.png" style="width: 20%;"><br>
-                </div>
+            <div class="callout callout--warn callout--small">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/></svg>
+              <div class="callout__body">
+                <p class="callout__title">Seeing "VGenes is damaged" or "developer cannot be verified"?</p>
+                <p>Click <strong>Cancel</strong>, open <strong>Terminal</strong> and run:</p>
+                <div class="code" data-copy><pre><code>xattr -cr /Applications/VGenes.app</code></pre></div>
+                <p><a href="troubleshooting.html#macos">More help for macOS &rarr;</a></p>
               </div>
-            </li>
-          </ul>
-
-
-          <h1 style="margin-bottom: 0px;margin-top: 30px;">Download User Guide and test data</h1>
-          <p>It's a comprehensive guide to increase collaboration and productivity with VGenes.</p>
-          <a href="https://github.com/WilsonImmunologyLab/VGenes/releases/download/v1.0.1/UserGuide.pdf">
-            <div class = 'download user'>
-              <img src="./logo.ico" style="width: 23px;"> 
-              <p style="margin-left: 80px; margin-right: 80px; display: inline;">User guide download</p>
             </div>
-          </a>
+        </div>
+        <div class="card" data-os-card="windows">
+          <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3,12V6.75L9,5.43V11.91L3,12M20,3V11.75L10,11.9V5.21L20,3M3,13L9,13.09V19.9L3,18.75V13M20,13.25V22L10,20.09V13.1L20,13.25Z"/></svg> Windows <span class="os-badge">Your system</span></h3>
+          <div class="dl-stack">
+            <a class="btn btn-primary btn-block js-download" href="https://github.com/WilsonImmunologyLab/VGenes/releases/download/v1.1.0/VGenes.zip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg> Download for Windows (v1.1.0)</a>
+          </div>
+          <p class="muted" style="margin-top:8px">Unzip the folder before running VGenes.</p>
 
-          <p>It's a test dataset for VGenes. Please follow the readme.txt file for more details.</p>
-          <a href="https://github.com/WilsonImmunologyLab/VGenes/releases/download/v1.0.1/DemoData.zip">
-            <div class = 'download user'>
-              <img src="./logo.ico" style="width: 23px;"> 
-              <p style="margin-left: 80px; margin-right: 80px; display: inline;">Test data download</p>
+            <div class="callout callout--warn callout--small">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/></svg>
+              <div class="callout__body">
+                <p class="callout__title">Seeing "Windows protected your PC"?</p>
+                <p>Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+                <p><a href="troubleshooting.html#windows">More help for Windows &rarr;</a></p>
+              </div>
             </div>
-          </a>
-          
-          <h1 style="margin-top: 50px;">Installation Instructions</h1>
-          <ul style="list-style-type: none; margin-left: 0px; padding-left: 0px;">
-            <li>
-              <h3 class = 'title0'> <img src="./img/mac.png" style="width: 23px;"> <p style="margin-left: 30px; display: inline;">Install VGenes on MAC OS (Click to show/hide) </p></h3>
-              <div class='mycontent' style="margin-left: 20px;">
-                <h3>Install VGenes</h3>
-                <div class="section level1">
-                  <ul>
-                    <li>Download DMG file from the link on the top</li>
-                    <li>Double click the DMG file and then drag and drop "VGenes" to "Applications" folder</li>
-                    <img src="img/install1.png" style="width: 50%;">
-                    <li>Then please go to your application and click VGenes to open</li>
-                    <li>You may see this when you try to open VGenes:</li>
-                    <img src="img/error2.png" style="width: 35%;"> or <img src="img/error3.png" style="width: 15%;"><br>
-                    <span>Don't worry, please just click "Cancel" and then open your terminal (click <a href="https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac" target="_blank" style="color: green;">here</a> for how to open terminal), and then type
-                      <div class="MysourceCode">
-                        <p>xattr -cr /Applications/VGenes.app</p>
-                      </div>
-                    Then you're good to go!
-                    </span>
-
-
-                    <li>Users can make a alias on desktop for better(faster) user experience by the following steps:</li>
-                    <img src="img/install.png" style="width: 50%;">
-                  </ul>
-                </div>
-                <h3>Install Dependencies</h3>
-                  <span>We already included <a href="https://www.drive5.com/muscle/" target="_blank" style="color: green;">Muscle</a>, <a href="http://www.clustal.org/omega/" target="_blank" style="color: green;">Clustal Omega</a> and <a href="http://www.exelixis-lab.org/software.html" target="_blank" style="color: green;">RAxML</a> in VGenes. If those pre-complied softwares don't work on your computer, you can download or complie from offical website and determine the path for those tools in Setting</span>
-                  <br><br>
-                <h3>Install Dependencies - optional</h3>
-                  <p class="title"><a href="https://www.ghostscript.com/" target="_blank" style="color: green;">GhostScript</a> and <a href="https://github.com/dawbarton/pdf2svg" target="_blank" style="color: green;">Pdf2svg</a> (Recommended, for a faster sequence logo) </p>
-                  Install <a href="https://brew.sh/" target="_blank" style="color: green;">Home brew</a>. It's a Missing Package Manager for macOS (or Linux). You may need the help form homebrew to install some missing packages. Open a terminal and paste the follow commands, then enter
-                  <div class="MysourceCode">
-                    <p>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"</p>
-                  </div>
-                  After you installed home brew, you can install the following packages for better user experience.
-                  <div class="MysourceCode">
-                    <p>brew install ghostscript</p>
-                    <p>brew install pdf2svg</p>
-                  </div>
-                  <br><br>
-                </span> 
-              </div>
-            </li>
-            <li>
-              <h3 class = 'title0'> <img src="./img/windows.png" style="width: 21px;"><p style="margin-left: 30px; display: inline;">Install VGenes on Windows (Click to show/hide)</p></h3>
-              <div class='mycontent' style="margin-left: 20px;">
-                <h3>Install VGenes</h3>
-                <div class="section level1">
-                  <ul>
-                    <li>Download zipped executable file from the link on the top</li>
-                    <li>Unzip the zipped file and put VGenes folder to a local folder you prefer</li>
-                    <li>Save User Guide to your computer for reference</li>
-                    <li>Users can make a shortcut on desktop for better (faster) user experience.</li>
-                  </ul>
-                </div>
-                <h3>Install Dependencies</h3>
-                  <span>We already included <a href="https://www.drive5.com/muscle/" target="_blank" style="color: green;">Muscle</a>, <a href="http://www.clustal.org/omega/" target="_blank" style="color: green;">Clustal Omega</a> and <a href="http://www.exelixis-lab.org/software.html" target="_blank" style="color: green;">RAxML</a> in VGenes. If those pre-complied softwares don't work on your computer, you can download or complie from offical website and determine the path for those tools in Setting</span>
-                  <br><br>
-                <h3>Install Dependencies - optional</h3>
-                  <p class="title"><a href="https://www.ghostscript.com/" target="_blank" style="color: green;">GhostScript</a> (Recommended, for a faster sequence logo) </p>
-                  <p>Please download and install GhostScript from <a href="https://www.ghostscript.com/download/gsdnld.html" target="_blank" style="color: green;">this link</a>, and set up system PATH according to the guidence in our user guide.</p>
-                </span> 
-              </div>
-            </li>
-          </ul>
-
-          
-          
-
-        </article>
-
-        <img src="https://badges.toozhao.com/badges/01FM322FXTPCY4F15YQJT0J075/green.svg" />
-
+        </div>
       </div>
+
+      <div id="next-steps" class="callout callout--tip" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z"/></svg>
+        <div class="callout__body">
+          <p class="callout__title">Your download has started. Next steps:</p>
+          <ol>
+            <li><strong>macOS:</strong> open the DMG and drag <strong>VGenes</strong> into <strong>Applications</strong>. <strong>Windows:</strong> unzip the folder somewhere you like.</li>
+            <li>Open VGenes.</li>
+            <li><strong>If it is blocked or does not open</strong>, follow the <a href="troubleshooting.html">troubleshooting guide</a>. Bookmark this page so you can find it again.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2>User guide and test data</h2>
+      <div class="cards cards--2">
+        <div class="card">
+          <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/></svg> User guide</h3>
+          <p>A comprehensive guide to every VGenes function.</p>
+          <a class="btn" href="https://github.com/WilsonImmunologyLab/VGenes/releases/download/v1.0.1/UserGuide.pdf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg> Download user guide (PDF)</a>
+        </div>
+        <div class="card">
+          <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z"/></svg> Test dataset</h3>
+          <p>Example data to try VGenes. See the included <code>readme.txt</code> for details.</p>
+          <a class="btn" href="https://github.com/WilsonImmunologyLab/VGenes/releases/download/v1.0.1/DemoData.zip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg> Download test data</a>
+        </div>
+      </div>
+
+      <h2>Installation instructions</h2>
+      <div class="tabs">
+        <div class="tabs__list" role="tablist">
+          <button class="tabs__btn" type="button" role="tab" data-tab="mac" aria-selected="true" aria-controls="tab-mac"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.09,16.67C20.06,16.74 19.67,18.11 18.71,19.5M13,3.5C13.73,2.67 14.94,2.04 15.94,2C16.07,3.17 15.6,4.34 14.9,5.19C14.21,6.05 13.07,6.72 11.95,6.63C11.8,5.5 12.36,4.32 13,3.5Z"/></svg> macOS</button>
+          <button class="tabs__btn" type="button" role="tab" data-tab="windows" aria-selected="false" aria-controls="tab-windows"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3,12V6.75L9,5.43V11.91L3,12M20,3V11.75L10,11.9V5.21L20,3M3,13L9,13.09V19.9L3,18.75V13M20,13.25V22L10,20.09V13.1L20,13.25Z"/></svg> Windows</button>
+        </div>
+
+        <div class="tabs__panel" id="tab-mac" role="tabpanel">
+          <h3>Install VGenes</h3>
+          <ol class="steps">
+            <li>Download the DMG file using the button above.</li>
+            <li>Double-click the DMG file, then drag and drop <strong>VGenes</strong> into the <strong>Applications</strong> folder.
+              <img class="shot" src="img/install1.png" alt="Drag VGenes into Applications" loading="lazy" style="max-width:560px"></li>
+            <li>Open <strong>Applications</strong> and double-click <strong>VGenes</strong>.</li>
+            <li>If macOS blocks it, see <a href="troubleshooting.html#macos">Troubleshooting &rarr; macOS</a>.</li>
+            <li>Optional: make an alias on your desktop for faster access.
+              <img class="shot" src="img/install.png" alt="Make a desktop alias" loading="lazy" style="max-width:560px"></li>
+          </ol>
+          <h3>Dependencies</h3>
+          <p><a href="https://www.drive5.com/muscle/" target="_blank" rel="noopener">MUSCLE</a>, <a href="http://www.clustal.org/omega/" target="_blank" rel="noopener">Clustal Omega</a> and <a href="https://cme.h-its.org/exelixis/software.html" target="_blank" rel="noopener">RAxML</a> are already included in VGenes. If these pre-compiled tools do not work on your computer, download or compile them from their official websites and set their paths in VGenes <strong>Settings</strong>.</p>
+          <h3>Optional: faster sequence logos</h3>
+          <p>Install <a href="https://www.ghostscript.com/" target="_blank" rel="noopener">Ghostscript</a> and <a href="https://github.com/dawbarton/pdf2svg" target="_blank" rel="noopener">pdf2svg</a> for faster sequence logos. The easiest way is <a href="https://brew.sh/" target="_blank" rel="noopener">Homebrew</a>, the package manager for macOS. Open Terminal and run:</p>
+          <div class="code" data-copy><pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre></div>
+          <p>Then install the two packages:</p>
+          <div class="code" data-copy><pre><code>brew install ghostscript pdf2svg</code></pre></div>
+        </div>
+
+        <div class="tabs__panel" id="tab-windows" role="tabpanel" hidden>
+          <h3>Install VGenes</h3>
+          <ol class="steps">
+            <li>Download the zipped executable using the button above.</li>
+            <li>Unzip it and put the <strong>VGenes</strong> folder in a local folder you prefer.</li>
+            <li>Save the user guide to your computer for reference.</li>
+            <li>Optional: create a desktop shortcut for faster access.</li>
+            <li>If Windows blocks it, see <a href="troubleshooting.html#windows">Troubleshooting &rarr; Windows</a>.</li>
+          </ol>
+          <h3>Dependencies</h3>
+          <p><a href="https://www.drive5.com/muscle/" target="_blank" rel="noopener">MUSCLE</a>, <a href="http://www.clustal.org/omega/" target="_blank" rel="noopener">Clustal Omega</a> and <a href="https://cme.h-its.org/exelixis/software.html" target="_blank" rel="noopener">RAxML</a> are already included in VGenes. If these pre-compiled tools do not work on your computer, download or compile them from their official websites and set their paths in VGenes <strong>Settings</strong>.</p>
+          <h3>Optional: faster sequence logos</h3>
+          <p>Download and install <a href="https://www.ghostscript.com/releases/gsdnld.html" target="_blank" rel="noopener">Ghostscript</a>, then add it to your system <code>PATH</code> as described in the user guide.</p>
+        </div>
+      </div>
+
     </div>
-  </div>
-</div>
+  </main>
 
-
-
-<!-- dynamically load mathjax for compatibility with self-contained -->
-<script>
-  (function () {
-    var script = document.createElement("script");
-    script.type = "text/javascript";
-    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
-    document.getElementsByTagName("head")[0].appendChild(script);
-  })();
-</script>
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; Wilson Lab, Weill Cornell Medicine</span>
+      <span><a href="troubleshooting.html">Installation help</a> · <a href="https://github.com/WilsonImmunologyLab/VGenes/issues" target="_blank" rel="noopener">Report an issue</a> · <a href="https://github.com/WilsonImmunologyLab/VGenes" target="_blank" rel="noopener">Source code</a></span>
+      <img src="https://badges.toozhao.com/badges/01FM322FXTPCY4F15YQJT0J075/green.svg" alt="visitor counter" loading="lazy">
+    </div>
+  </footer>
 
 </body>
 </html>

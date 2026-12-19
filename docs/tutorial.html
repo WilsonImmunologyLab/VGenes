@@ -1,445 +1,314 @@
 <!DOCTYPE html>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
-
+<html lang="en">
 <head>
-
-<meta charset="utf-8">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="generator" content="pandoc" />
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="author" content="Lei Li lel4003@med.cornell.edu" />
-
-<meta name="date" content="2021-11-10" />
-
-<title>VGenes, an integrated graphical tool for efficient, comprehensive and multimodal analyses of massive B-cell repertoire sequences</title>
-<link rel="icon" type="image/x-icon" href="logo.ico"/>
-
-<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.8.0.js"></script>
-
-<link rel="stylesheet" type="text/css" href="css/style.css">
-
-
-<script type="text/javascript"> 
-function showorhide()  
-{  
-  var mychar = document.getElementById("con").style.display;
-  if (mychar == "none") 
-  {
-    document.getElementById("con").style.display ="block";  
-  }
-  else
-  {
-    document.getElementById("con").style.display ="none";
-  }
-}
-</script> 
-
-<style>
-.title {
-  background: #A6CDE7;
-  border-radius: 0px;
-  display:block;
-  width: 90%;
-  padding: 12px;
-  padding-left: 25px;
-  font-size: 20px;
-  font-weight: 700;
-  font-size: 20px;
-  border: 3px solid black;
-}
-
-h3 {
-  padding-top: 10px;
-}
-
-</style>
-
-<script type="text/javascript">
-$(document).ready(function(){
-  $('.title').click(function(){
-    var father = $(this).parent('li');
-    var display = father.children(".text").css('display');
-    if(display == 'none'){
-      father.children(".text").css('display','block');
-      father.children(".img").css('display','block');
-    } else {
-      father.children(".text").css('display','none');
-      father.children(".img").css('display','none');
-    }
-  });
-});
-</script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorial · VGenes</title>
+  <meta name="description" content="Step-by-step guide to importing, analyzing, selecting and cloning BCR/TCR sequences with VGenes.">
+  <meta name="author" content="Wilson Lab, Weill Cornell Medicine">
+  <meta property="og:title" content="Tutorial · VGenes">
+  <meta property="og:description" content="Step-by-step guide to importing, analyzing, selecting and cloning BCR/TCR sequences with VGenes.">
+  <meta property="og:image" content="https://wilsonimmunologylab.github.io/VGenes/img/logo.png">
+  <link rel="icon" type="image/x-icon" href="logo.ico">
+  <script>
+    // Apply the saved (or system) colour theme before the page paints
+    (function () {
+      try {
+        var t = localStorage.getItem("vg-theme");
+        if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
 </head>
-
 <body>
 
+  <!-- Site-wide banner: keep it on every page so users who cannot install or open VGenes always find the fix -->
+  <a class="help-banner" href="troubleshooting.html">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/></svg>
+    <strong>VGenes won't install or open?</strong>
+    <span>Most problems are fixed with a single command.</span>
+    <span class="help-banner__cta">See the fix &rarr;</span>
+  </a>
 
-<div class="navbox">
-<ul class="nav">
-  <li><a href="index.html">About</a></li>
-  <li><a href="install.html">Install</a></li>
-  <li><a class="active" href="tutorial.html">Tutorial</a></li>
-  <li><a href="contact.html">Contact</a></li>
-  <li><a href="https://github.com/WilsonImmunologyLab/VGenes">Github Page</a></li>
-</ul>
-</div>
-
-<div class="row">
-
- <div class="col s12 m3">
-    <div class="table cover">
-      <div class="cover-card table-cell table-middle">
-        <div class="center">
-          <img class="logo" src="img/logo.png">
-        </div>
-        
-        <span class="author_name">VGenes, an integrated graphical platform for multimodal analyses of B and T cell receptor repertoire</span>
-        <span class="author_bio">Wilson Lab</span>
-        <span class="author_job">Weill Cornell Medicine</span>
-      </div>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="img/logo.png" alt="">VGenes</a>
+      <nav class="nav" aria-label="Main">
+      <a href="index.html">About</a>
+      <a href="install.html">Install</a>
+      <a href="troubleshooting.html" class="nav-help"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z"/></svg> Troubleshooting</a>
+      <a href="tutorial.html" class="active" aria-current="page">Tutorial</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://github.com/WilsonImmunologyLab/VGenes" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg> GitHub</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme"><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.79C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,6.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17M12,22L9.59,18.56C10.33,18.83 11.14,19 12,19C12.82,19 13.63,18.83 14.37,18.56L12,22Z"/></svg></button>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z"/></svg></button>
     </div>
-  </div>
+  </header>
 
-  <div class="col s12 m9">
-    <div class="post-listing">
-      <h1>User manual too long? Try asking this AI notebook</h1>
-      <a class="title" href="https://notebooklm.google.com/notebook/14adfac3-5ec4-4371-87d9-aa9d37b3d2f4">VGenes Notebook LLM</a>
-      
-     <h1>Get started</h1>
-     <ul>
-       <li>Create a new BCR/TCR database or open our example database</li>
-       <li>Import BCR/TCR sequences into your database</li>
-       <li>Then enjoy VGenes to analyze and clone your sequences</li>
-     </ul>
-    <h1>Data import and annotation</h1>
-    <ul>
-      <li>
-        <a class="title">Create VGenes database</a>
-        <p class="text">On the welcome page, users are allowed to create new a VGenes database (DB) or open an existing VGenes DB. Users are allowed to check “backup my DB” to make a backup for the database being opened. This backup function is disabled by default for faster response. All recently visited VGenes DBs will be saved in a list, and users are allowed to quickly visit them using the “open recent” dropdown combo box. </p>
-        <img class="img" src="img/fig1.png">
-      </li>
-      <li>
-        <a class="title">Import data</a>
-        <p class="text">New users can click “New VGene DB” to create their first VGenes database. After the VGenes DB is created, the program will ask users to import data into this database. Users will be directed to a data import dialog after they click “Yes”. Notably, users still have chance to import data into their database if they accidently clicked “No”. Users can click "data import icon" on the main interface to open the data import dialog. </p>
+  <main>
+    <div class="container">
 
-        <p class="text">As shown in the following figure, VGenes allows users to import raw data from multiple sources: 1) 10X single cell VDJ profiling generated by CellRanger, 2) FASTA files, 3) SEQ files. They are most commonly used data formats for either single-cell or bulk sequencing data in the field. VGenes supports both B cell receptor (BCR) and T cell receptor (TCR) data. Users can click the BCR and TCR icons to switch between two data types. </p>
+      <div class="doc-layout">
+        <nav class="toc" aria-label="Table of contents">
+          <div class="toc__title">On this page</div>
+          <ul><li><a href="#get-started">Get started</a></li><li><a href="#data-import-and-annotation">Data import and annotation</a><ul><li><a href="#create-vgenes-database">Create VGenes database</a></li><li><a href="#import-data">Import data</a></li><li><a href="#database-annotation-link-your-vdj-with-multi-omics">Database annotation- link your VDJ with multi-omics</a></li></ul></li><li><a href="#bcrtcr-analysis">BCR/TCR analysis</a><ul><li><a href="#information-display">Information display</a></li><li><a href="#records-edit">Records edit</a></li><li><a href="#records-searchmatch">Records search/match</a></li><li><a href="#graphical-statistic">Graphical statistic</a></li><li><a href="#clonal-analysis">Clonal analysis</a></li><li><a href="#antibody-mutational-analysis">Antibody mutational analysis</a></li><li><a href="#antibody-selection-and-cloning">Antibody selection and cloning</a></li></ul></li><li><a href="#export-data">Export data</a><ul><li><a href="#fasta-sequences">FASTA sequences</a></li><li><a href="#abvec-cloning-pcr-report">AbVec cloning PCR report</a></li><li><a href="#sequence-summary-report">Sequence summary report</a></li><li><a href="#heavylight-chain-pairs-report">Heavy/Light chain pairs report</a></li><li><a href="#csv-format-full-records">CSV format full records</a></li><li><a href="#amino-acid-mutations-report">Amino Acid mutations report</a></li><li><a href="#gibson-cloning-sequence-report">Gibson Cloning sequence report</a></li></ul></li></ul>
+        </nav>
+        <article class="doc">
+          <h1 class="page-title">Tutorial</h1>
+          <div class="callout callout--tip">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2A2,2 0 0,1 14,4C14,4.74 13.6,5.39 13,5.73V7H14A7,7 0 0,1 21,14H22A1,1 0 0,1 23,15V18A1,1 0 0,1 22,19H21V20A2,2 0 0,1 19,22H5A2,2 0 0,1 3,20V19H2A1,1 0 0,1 1,18V15A1,1 0 0,1 2,14H3A7,7 0 0,1 10,7H11V5.73C10.4,5.39 10,4.74 10,4A2,2 0 0,1 12,2M7.5,13A2.5,2.5 0 0,0 5,15.5A2.5,2.5 0 0,0 7.5,18A2.5,2.5 0 0,0 10,15.5A2.5,2.5 0 0,0 7.5,13M16.5,13A2.5,2.5 0 0,0 14,15.5A2.5,2.5 0 0,0 16.5,18A2.5,2.5 0 0,0 19,15.5A2.5,2.5 0 0,0 16.5,13Z"/></svg>
+            <div class="callout__body">
+              <p class="callout__title">User manual too long? Ask the AI notebook</p>
+              <p>Ask questions about VGenes in plain language with the <a href="https://notebooklm.google.com/notebook/14adfac3-5ec4-4371-87d9-aa9d37b3d2f4" target="_blank" rel="noopener">VGenes NotebookLM notebook</a>.</p>
+            </div>
+          </div>
+          <div class="callout callout--danger">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/></svg>
+            <div class="callout__body">
+              <p class="callout__title">Can't open VGenes?</p>
+              <p>See the <a href="troubleshooting.html">troubleshooting guide</a> first.</p>
+            </div>
+          </div>
+          <p class="muted">Tip: click any screenshot to enlarge it.</p>
+<h2 id="get-started">Get started</h2>
+<ul>
+<li>Create a new BCR/TCR database or open our example database</li>
+<li>Import BCR/TCR sequences into your database</li>
+<li>Then enjoy VGenes to analyze and clone your sequences</li>
+</ul>
+<h2 id="data-import-and-annotation">Data import and annotation</h2>
+<h3 id="create-vgenes-database">Create VGenes database</h3>
+<p>On the welcome page, users are allowed to create new a VGenes database (DB) or open an existing VGenes DB. Users are allowed to check “backup my DB” to make a backup for the database being opened. This backup function is disabled by default for faster response. All recently visited VGenes DBs will be saved in a list, and users are allowed to quickly visit them using the “open recent” dropdown combo box.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig1.png" /></p>
+<h3 id="import-data">Import data</h3>
+<p>New users can click “New VGene DB” to create their first VGenes database. After the VGenes DB is created, the program will ask users to import data into this database. Users will be directed to a data import dialog after they click “Yes”. Notably, users still have chance to import data into their database if they accidently clicked “No”. Users can click "data import icon" on the main interface to open the data import dialog.</p>
+<p>As shown in the following figure, VGenes allows users to import raw data from multiple sources: 1) 10X single cell VDJ profiling generated by CellRanger, 2) FASTA files, 3) SEQ files. They are most commonly used data formats for either single-cell or bulk sequencing data in the field. VGenes supports both B cell receptor (BCR) and T cell receptor (TCR) data. Users can click the BCR and TCR icons to switch between two data types.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig2.png" style="max-width:50%" /></p>
+<p>On the other hand, VGenes also allows users to import records from processed results: 1) IgBlast result (outfmt 3) , 2) IMGT results. Last, VGenes also allow users to import records from CSV files exported by VGenes, or VGene database themselves. It enables merging multiple VGene DBs. For example, for a large study with multiple subjects, users can create individual VGenes DB for each subjects, and then merge them into a big database using “import from VDB”.</p>
+<h4 id="import-from-10x-vdj">Import from 10X VDJ</h4>
+<p>Here, we’d like to demonstrate the data import process using 10X single cell VDJ profiling results (BCR data). First, users should click “Browse” button to browse and determine the path of 10X single cell VDJ profiling results folder. Then VGenes will automatically locate the two required files: consensus.fasta and filtered_contig_annotations.csv. VGenes will pops up an error message if those two files cannot be found under current folder. After that, users are allowed to setup a uniform format for sequence names, e.g. adding prefix that indicating sample origin and/or adding chain type indicators. Last, users are required to choose species, currently only Human and Mouse are supported. After click “OK”, VGenes will start to process the input data. A progress bar will be popped up to indicate the progress.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig3.png" style="max-width:50%" /></p>
+<h4 id="import-from-fasta-files">Import from Fasta files</h4>
+<p>Users are also allowed to import data from Fasta files. First, users should click “Browse” button to browse and determine the path of Fasta files. Users can either select multiple files at one time, or add multiple files one by one. Users are allowed to remove a file from current candidate list by a double click. The rest settings are as same as those in 10X VDJ page. BTW, file names will be used as prefix to all sequences to indicate sample origins and avoid sequence name redundancy. For example, sequences from file “../HA5.fasta” will have a prefix “HA5_”.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig4.png" style="max-width:50%" /></p>
+<h4 id="import-from-seq-files">Import from SEQ files</h4>
+<p>Users are also allowed to import data from SEQ files. First, users should click “Browse” button to browse and determine the path of SEQ file folder. Users can either select multiple folders at one time, or add multiple folders one by one. Users are allowed to remove a file from current candidate list by a double click. The rest settings are as same as those in 10X VDJ page. BTW, folder names will be users as prefix to all sequences to indicate sample origins and avoid redundancy. For example, sequences from folder “../S266Cloning” will have a prefix “S266Cloning _”.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig5.png" style="max-width:50%" /></p>
+<h4 id="import-from-csv-files-or-vgene-dbs">Import from CSV files or VGene DBs</h4>
+<p>Users are allowed to import records from CSV files or VGene DBs (VDB files). First, users should click “Browse” button to browse and determine the path of CSV files or VDB files. Users can either select multiple files at one time, or add multiple files one by one. Users are allowed to remove a file from current candidate list by a double click. Then just click “OK” to import.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig6.png" /></p>
+<h4 id="import-from-igblast-or-imgt-results">Import from IgBlast or IMGT results</h4>
+<p>Users are allowed to import records from IgBlast or IMGT results. Users just need to provide the result files then click “OK”.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig7.png" /></p>
+<h3 id="database-annotation-link-your-vdj-with-multi-omics">Database annotation- link your VDJ with multi-omics</h3>
+<p>Users are allowed to annotate their VGenes databases with information from either multimodal profiling (e.g. transcriptome expression, clusters, antigen probe binding) or serological assays (e.g. antigen binding, neutralizing). This function connects V(D)J profiles with genotypic or phenotypic prosperities (especially for single cell data).</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig8.png" style="max-width:50%" /></p>
+<p>VGenes allows users to import annotation information from CSV files. The CSV file must contain a barcode column that indicate sequence identify. Users could open the annotation dialog by clicking the annotate icon on the toolbar on the main interface, or click Annotate-&gt;Import annotate from the menu. Users need to determine the “Anchor column” (barcode column) of the CSV file, and determine the barcode column in the VGenes DB. We pre-defined “Blank10 (10xBarcode)” of VGenes database as the barcode column. VGenes will annotate records by matching information from these columns. Then for all columns need to be imported, users can choose an existing column in VDB to annotate information in that column, or type a new column name to import information to a new column.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig9.png" /></p>
+<h2 id="bcrtcr-analysis">BCR/TCR analysis</h2>
+<h3 id="information-display">Information display</h3>
+<p>VGenes integrates all information on a main UI with multiple tabs.</p>
+<h4 id="basic-information">Basic information</h4>
+<p>VGenes display basic information of sequences on the “Record” tab. As shown in the following figure, basic information includes:</p>
+<ul>
+<li>Sequence name</li>
+<li>Gene type</li>
+<li>V(D)J genes</li>
+<li>Isotype</li>
+<li>Barcodes</li>
+<li>Transcriptome clusters</li>
+<li>CDR3 details</li>
+<li>Clone pool information</li>
+<li>Other details</li>
+</ul>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig10.png" /></p>
+<h4 id="sequence-details">Sequence details</h4>
+<p>VGenes display sequence details information on the “Sequence” tab. As shown in the following figure, sequence details include:</p>
+<ul>
+<li>Sequence name</li>
+<li>Gene type</li>
+<li>V(D)J genes</li>
+<li>Isotype</li>
+<li>DNA sequence</li>
+<li>Amino acid sequence</li>
+<li>DNA germline sequence</li>
+<li>Amino acid germline sequence</li>
+</ul>
+<p>In addition to information display, this tab also allows users to click features (e.g.g V gene, D gene, J gene) to select sequence.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig11.png" /></p>
+<h4 id="igblast-alignment">IgBlast alignment</h4>
+<p>VGenes display IgBlast alignment for current sequence on the “IgBlast Alignment” tab. This page reveals all the details of V(D)J alignment, SHMs and V, D, J locus information.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig12.png" /></p>
+<h4 id="records-grid-view">Records grid view</h4>
+<p>VGenes displays all the records in a grid viewer on the “Database” tab. Users can browse more detailed information of their Ig genes. Users’ selection on the table viewer will be automatically synchronized to the tree viewer to the left, and vice versa.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig13.png" /></p>
+<p>We also integrated lots of functions in this tab page to facilitate data management.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig14.png" style="max-width:50%" /></p>
+<h4 id="records-table-view">Records table view</h4>
+<p>VGenes displays all details of current record in a table viewer on the “Table” tab. By checking the “Save my edits automatically” box, VGenes allows users to edit their records.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig15.png" /></p>
+<h3 id="records-edit">Records edit</h3>
+<p>Users are allowed to edit their records in three ways: edit in table viewer, bulk edit, and advanced edit.</p>
+<h4 id="basic-edit">Basic edit</h4>
+<p>Users can edit records directly in the table viewer (double click to edit, not recommended), or use our bulk edit function. For bulk edit, users should check all records they want to edit first. Then they should set the column name to be edited, the old value and new value. At last click “Bulk Edit” to apply the edit.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig16.png" style="max-width:30%" /></p>
+<h4 id="advanced-edit">Advanced edit</h4>
+<p>Users are encouraged to edit their records using our advanced edit function. Users can active this function by clicking “Stat/Edit” on the “Record” and “Database” tabs. As shown in the following figures, for each existing value (or value range), users are allowed to update to a new value. Leaving new value blank means unchanged. Here we demonstrate the utility of this function by two examples: for non-numerical factors (e.g. Genetype, Isotype, clusters…), we update all isotypes into two broad categories: IgG/A and IgM/D; for numerical factors (e.g. number of mutations), we update values in different ranges into different levels. This function aims to help users to better and easier annotate their database.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig17.png" /></p>
+<h3 id="records-searchmatch">Records search/match</h3>
+<p>It’s important for users to identify all records have a specify property. We designed multiple functions for users to select their interested records.</p>
+<h4 id="basic-search">Basic search</h4>
+<p>On the left-bottom corner, users can search records with given property. Users can simply select the search field (column), and type the target value, then click “Search” to search. All qualified records will be checked automatically.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig18.png" style="max-width:30%" /></p>
+<p>To facilitate users’ operation, we also designed auto-complete functions for the search text field. As shown in below, users are allowed to type part of information and all matched values of current field will be displayed.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig19.png" style="max-width:30%" /></p>
+<h4 id="record-match">Record match</h4>
+<p>We developed a function for users to quickly locate all records that share same property with current sequence. Tow inputs for “Match” function will be automatically updated when users click most of fields on the “Record” tab. Then all qualified records will be checked on the tree viewer when users click “Match”.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig20.png" style="max-width:30%" /></p>
+<h4 id="heavy-chain-hc-and-light-chain-lc-pairing-for-single-cell-data">Heavy chain (HC) and light chain (LC) pairing for single-cell data</h4>
+<p>Furthermore, we also provided a function for users to quickly locate all sequences that shares the same barcode with their selected records. This function allows users to quickly find the paired heavy/light chains. Users can click the pairing icon in the toolbar to match paired heavy/light chains for current checked records. If there is not records have been checked, this function will match paired records for current mouse pick (current record displayed in “record” tab). This function will check all qualified records and return a detailed list with how many paired records have been matched for each query record (as shown in the following figure).</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig21.png" style="max-width:50%" /></p>
+<p>VGenes also provides a function for users to identify paired HC/LCs and export them into a new database. Users can click the following icon in the toolbar to active this function.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig22.png" style="max-width:10%" /></p>
+<h4 id="advanced-searchmatch">Advanced search/match</h4>
+<p>Like we did for “advanced edit”, we developed advanced search/match function in VGenes too. Users are encouraged to search their records using our advanced search/match function. Users can active this function by clicking “Stat/Select” on the left-bottom corner of main UI. As shown in the following figures, users can check the checkboxes for values they want (left panel). Furthermore, for numerical field, for example number of mutations, users can click “this column is numerical” to display the distribution on a histogram, determine cutoffs to divide data into multiple ranges, and then check the ranges they want (right panel). Then users can click “Update checks” to update checks. As users may noticed, there are two different focuses on the top: “All records” and “Current checked records”. Users can focus on current check records to select records from current checks. This enables users to select their interested records using multiple filters.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig23.png" /></p>
+<h4 id="update-search-on-graphical-statistic">Update search on graphical statistic</h4>
+<p>Users are also allowed to update selections on graphical statistic (pie chart, bar chart, box chart, scatter chart, VDJ combination heatmap). To enable this function, users should check the “Enable update Selection” box on “GraphicalStat” tab. Notably, this function is based on current selection by default, it will clear all checks if there is no qualified record from current checks. For example, users can click “IgM” on a pie chart to check all IgM records. Then users click “IgD” on the pie chart. Because there is no qualified record in current selections, the checked records will be reset. Then users should click “IgD” again to select all IgD records.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig24.png" /></p>
+<h3 id="graphical-statistic">Graphical statistic</h3>
+<p>We developed variety of functions for graphical statistic. These functions allow users to better understand and investigate their data.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig25.png" style="max-width:50%" /></p>
+<h4 id="pie-chart">Pie chart</h4>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig26.png" style="max-width:50%" /></p>
+<h4 id="bar-chart">Bar chart</h4>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig27.png" style="max-width:50%" /></p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig28.png" style="max-width:50%" /></p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig29.png" style="max-width:50%" /></p>
+<h4 id="box-chart">Box chart</h4>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig30.png" style="max-width:50%" /></p>
+<h4 id="word-cloud">Word cloud</h4>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig31.png" style="max-width:50%" /></p>
+<h4 id="river-chart">River chart</h4>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig32.png" style="max-width:50%" /></p>
+<h4 id="tree-map">Tree map</h4>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig33.png" style="max-width:50%" /></p>
+<h4 id="scatter-chart">Scatter chart</h4>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig34.png" style="max-width:50%" /></p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig35.png" style="max-width:50%" /></p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig36.png" style="max-width:50%" /></p>
+<h4 id="heatmap">Heatmap</h4>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig37.png" style="max-width:50%" /></p>
+<h4 id="vdj-combination-heatmap">V(D)J combination heatmap</h4>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig38.png" style="max-width:50%" /></p>
+<h4 id="sankey-diagram">Sankey diagram</h4>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig39.png" style="max-width:50%" /></p>
+<h4 id="sequence-logo">Sequence logo</h4>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig40.png" style="max-width:50%" /></p>
+<h3 id="clonal-analysis">Clonal analysis</h3>
+<p>VGenes helps users to identify B cell clones, perform phylogenic analysis and other clonal analysis.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig41.png" style="max-width:30%" /></p>
+<h4 id="identify-clones">Identify clones</h4>
+<p>We developed function in VGenes to identify B cell clones. In brief, this clone classifier uses the following criteria to classify BCR sequences into different clones: members of a clone should share same IGHV and IGHJ gene, and their CDR3 gene should have same length. Users can active this function by clicking Tools-&gt;Find Clonal. Users can only check interested records, then the “Find clonal” functions will be only applied on those checked records.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig42.png" style="max-width:40%" /></p>
+<h4 id="clone-details">Clone details</h4>
+<p>We also developed UI to display details of B cell clones. On “Clone” tab, all identified B cell clones are listed to the left, allowing users to select to show their details: clone members, V, D, J usage, CDR3 length, number of members, and gene types. Users are also allowed to do some graphical statistic within selected clone. Furthermore, users can click “check all” button to check all members of this clone for further analysis.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig43.png" /></p>
+<h4 id="identify-potential-public-clones">Identify potential public clones</h4>
+<p>VGenes allows users to identify potential public clones by determining a field that contains subject/batch/dataset information. To active this function, users can click “Tools-&gt;IdentifyPublicClone” in menu, or just click “Find Public” button in “Clones” tab. As shown in the following figure, all potential “public clones” (clones that across multiple subjects/batches/datasets) were highlighted in red so that users can further check the details.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig44.png" /></p>
+<h4 id="ig-phylogeny-for-clones">Ig phylogeny for clones</h4>
+<p>After B cell clones were identified, users are allowed to perform phylogenetic analysis for their interested clones. VGenes builds Ig phylogeny for selected clones using RAxML, a maximal likely-hood analysis tool (https://cme.h-its.org/exelixis/web/software/raxml/).</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig45.png" /></p>
+<p>We also noticed that there are some Ig phylogeny specific tools available in research field, for example IgPhyML (http://evolve.zoo.ox.ac.uk/Evolve/IgPhyML.html). We developed functions to parse and visualize results from IgPhyML. Users should switch to “Load IgPhyML” tab under “Ig phylogeny” tab, then click “Load IgPhyML results” button to choose IgPhyML output file. Users also allowed to check “open on a pop-up window” to visualize trees on a pop-up window.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig46.png" /></p>
+<h4 id="sequence-analysis-for-clones">Sequence analysis for clones</h4>
+<p>We developed powerful functions for users to further investigate sequences and alignments of clone members. Users can easily access sequence logos and multiple sequence alignment of all members of any specific clone with a few click.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig47.png" /></p>
+<h4 id="investigation-of-both-hc-and-lc-of-clones">Investigation of both HC and LC of clones</h4>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig48.png" style="max-width:50%" /></p>
+<h3 id="antibody-mutational-analysis">Antibody mutational analysis</h3>
+<p>VGenes allows users to perform mutational analysis for their sequences</p>
+<h4 id="mutational-load-analysis">Mutational load analysis</h4>
+<p>VGenes counts SHMs separately for each region of V genes, and allows users to perform statistical analysis on SHM of these regions.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig49.png" /></p>
+<p>VGenes also can display all detail counts on a table.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig50.png" /></p>
+<h4 id="inferring-shm-targeting-models-still-under-development">Inferring SHM targeting models (still under development)</h4>
+<p>VGenes also infers SHM targeting models for selected BCR sequences.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig51.png" /></p>
+<h3 id="antibody-selection-and-cloning">Antibody selection and cloning</h3>
+<p>VGenes designed a variety of functions to help users to select qualified antibody candidates efficiently and effectively. For conventional BCR datasets, VGenes allows users to select their interested subsets using any criteria or combination of multiple criteria, and then investigate their V(D)J combinations, CDR3 diversities, and clonal expansions to determine qualified antibody candidates for further experimental characterization. This workflow is particularly powerful and efficient by taking advantage of novel multimodal BCR datasets with antigen probes.</p>
+<p>VGenes implemented a group of search and match functions designed for multimodal BCR data to facilitate users to focus on their interested subsets (e.g. antigen-specific B cells, B cells with high SHMs, naïve-like B cells) and explorer more about genetic preference and CDR3 diversities. Furthermore, we also developed an advanced graphical selector for users to apply multiple filtering criteria, allowing an effective selection of interested records from the multimodal datasets that have more than 100 different features. This selector is capable of visually selecting both numerical (numbers, e.g. number of SHMs, counts of antigen-probe binding, CDR3 length) and non-numerical (categories, factors, and levels, e.g. isotype, mRNA cluster, gene type) properties, allowing more flexibility and higher efficiency.</p>
+<h4 id="antibody-candidates-selection">Antibody candidates selection</h4>
+<p>By adding antigen-probe binding to the searching criteria, VGenes helps users to rapidly select those candidates that most likely to be having high affinity and neutralizing. For example, using a combination of criteria of NP negative + Spike positive + IgA/G in a COVID-19 BCR dataset to select antibody candidates.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig52.png" /></p>
+<h4 id="hc-and-lc-pairing-and-cleaning">HC and LC pairing and cleaning</h4>
+<p>For single-cell datasets, after selected a subset of heavy chains, VGenes provides a function to help users to pair heavy chains (HC) with their light chains (LC) for the complete genome of antibodies. VGenes also helps users to easily check and filter out all improper B cell records (e.g. unpaired HC and LC, doublets, and multiplets) by investigating the number of HC and LC that share the same barcode.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig53.png" /></p>
+<h4 id="sampling">Sampling</h4>
+<p>VGenes integrated three sampling methods for both bulk BCR data (sampling from BCR sequences, usually heavy chain) and single-cell BCR data (sampling from HC and LC pairs). VGenes allows users to determine all candidates by either checking all individual sequences or pairing HCs and LCs for complete antibody genome. After users determined candidates for sampling, three sampling methods, random sampling, stratified sampling, and representative sampling, are implemented for users to choose according to their requirement. In random sampling, VGenes randomly pick a user-specified number of samples. In stratified sampling, users are allowed to determine a group factor, then randomly sample from each group of the group factor. VGenes allows users to set a fixed or scaled sample size for each group. In representative sampling, we adopted an sampling algorithm from a previous study that can select representative samples by balancing multiple factors. This algorithm has three key steps: vectorizing, distancing, and clustering. Vectorizing step collects values of selected factors for each sample, and packs them into a vector. This step also normalize different factors to balance the contribution of each factor, avoiding the bias due to differences in magnitudes of measurements. The distancing step calculates pairwise numerical distances from the vectors. As there are two types of factors in VGenes, numerical factor and none-numerical factor, we designed different models to quantify differences of different factors. In brief, for numeric factors, the difference between two values is considered as their difference. For none-numeric factors, a binary system was applied: 0 indicates no difference and 1 indicates difference. Then the distance between any two sample will be calculated using a L2 norm (Euclidian distance) from the vector of difference. Using the pairwise distance matrix, clustering step clusters all samples into a user-specified number of clusters using K-medoids algorithm. Then VGenes considers all clusters centers as selected samples. VGenes also allows users to determine a few important factors that need to be comprehensively sampled (100% coverage requirement). For details about this representative sampling workflow please refer to a previous study.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig54.png" /></p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig55.png" /></p>
+<p>After sampling, users are allowed to click “Update candidate list from sampling results” (paired HC/LC mode) or “Select my sampling results in VGenes” (individual sequence mode) to apply sampling results to the candidate list or tree selection for further steps.</p>
+<h4 id="antibody-cloning">Antibody cloning</h4>
+<p>For paired HC/LC antibodies, users are allowed to pair them and check the sequence in a candidate list table.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig56.png" style="max-width:50%" /></p>
+<p>Users can choose “Sequence for Gibson Clone” from right bottom corner and click the button to the left to open the dialog for antibody sequences generation. This function will prioritizes paired HC/LC antibodies in the HC/LC page. If there is no sequences in the candidate list, this function will try to pull all checked sequences.</p>
+<p>While sequences are loaded, VGenes checks all details of BCR sequences, including J-end sequence, translated sequences, and open reading frame, and highlights all issues with a red flag. Users are allowed to manually edit their sequences, and VGenes will automatically re-check users’ edits and turn the flag to green if the inspection passes.</p>
+<p>There are two common red flags: “Jend error” and “ORF error”. “Jend Errors” means the end of J gene is not correct, usually because of 1 or 2 extra nucleotides of the V(D)J sequence, users can just simply delete them. The translated AA, Jend info and the sequence check flag will be automatically updated. For Heavy chain, we define a 6-mer pattern “TCCTCA” as acceptable J-end and will highlight all different J-ends to notice users for a further check. For light chains, we define 6-mer patterns “TCGAAC”, “ATTAAA”, “ATCAAA” for kappa chain and define a 6-mer pattern “GTCCTA” for lambda chain as acceptable J-end. Notably, synonymous mutations were observed in the last six nucleotides of BCR genes, for example, “TCATCA” or “TCCTCG” instead of “TCCTCA” for heavy chains. For those cases, VGenes will highlight them and allows users to determine to whether accept or exclude them. Users can click "I think this sequence is OK" button on the top to make the flag green manually if they think the sequence is OK. “ORF error” means VGenes found something wrong in the translated AA sequence, so we suggest users check if there is any ambitious nucleotide in your sequence, or the beginning of VDJ sequence missed 1 or 2 nucleotides so that the ORF is wrong. The UI of Gibcon clone page is linked with the main VGenes page, therefore selections on main page will be automatically updated when users click a record on Gibson clone page. This feature is designed to facilitate users to check the sequence details for solving “ORF error” issue. For “ORF error” issues, users can click and these records and investigate their IgBlast alignment on the main page to figure out if they need to fill the missed 1 or 2 (or delete the extra 1 or 2) nucleotides in the beginning of sequence to make sure the V(D)J sequence is correctly translated.</p>
+<p>Users are also allowed to manually turn the flag of a specific sequence to green if they are confident with the current sequence. After the sequence inspection, users should provide Gibson upstream and downstream connector sequences. VGenes currently supports three expression vectors: Gibson AbVec, HT-AbVec, and AbVec classic. The connector sequences of these vectors are also customizable for better compatibility with users’ own cloning systems. Users can directly edit on the text editors to apply their own sequences for vectors. Users can click “Save” button to save the customized setting for later use.</p>
+<p>After users click “Confirm”, VGenes will generated sequences for all records with indicator “Good” in a CSV file or FASTA file.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig57.png" style="max-width:50%" /></p>
+<p>VGenes automatically added 5’ and 3’ connector sequences to all BCR sequences. All nucleotides of connector sequences are in lower case and all nucleotides of BCR sequences are in upper case. As shown in the following example:</p>
+<div class="code seq"><pre><code>&gt;HA5_48_H1
+<b>atcctttttctagtagcaactgcaaccggtgtacattcc</b>CAGATCCAGCTGGTGCAGTCTGGGGCTGAG...AGGGAACCCTGGTCACCGTCTCCTCA<b>gcgtcgaccaagggcccatcggtcttcc</b></code></pre></div>
+<h2 id="export-data">Export data</h2>
+<h3 id="fasta-sequences">FASTA sequences</h3>
+<p>Users are allowed to export FASTA sequences for selected records. Users can export:</p>
+<ol>
+<li>nucleotide sequences</li>
+<li>amino acid sequences</li>
+<li>nucleotide germline sequences</li>
+<li>amino acid germline sequences</li>
+</ol>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig58.png" style="max-width:50%" /></p>
+<h3 id="abvec-cloning-pcr-report">AbVec cloning PCR report</h3>
+<p>Cloning report for AbVec cloning PCR primers for selected sequences.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig58.png" style="max-width:50%" /></p>
+<h3 id="sequence-summary-report">Sequence summary report</h3>
+<p>A summarized report for selected sequences. It includs the following key information:Name, Project, Vgene, Dgene, Jgene, Vlocus, Jlocus, Productivity, IgBLASTmutationcount, CDR3DNA, CDR3peptide, CDR3length, CDR3isoelectricpoint, ClonalPool, Isotype, Sequence, SharedName.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig58.png" style="max-width:50%" /></p>
+<h3 id="heavylight-chain-pairs-report">Heavy/Light chain pairs report</h3>
+<p>This function will match paired heavy chain (HC) and light chain (LC) according to their barcode information for selected records. Only HC/LC pairs have 1 HC and 1 LC will be exported. HC/LC pairs have multiple HCs or LCs will be excluded.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig58.png" style="max-width:50%" /></p>
+<h3 id="csv-format-full-records">CSV format full records</h3>
+<p>This function will export all detailed information for selected records in CSV file.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig58.png" style="max-width:50%" /></p>
+<h3 id="amino-acid-mutations-report">Amino Acid mutations report</h3>
+<p>This function will count and export number of amino acid mutations for selected sequences in CSV format.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig59.png" style="max-width:50%" /></p>
+<h3 id="gibson-cloning-sequence-report">Gibson Cloning sequence report</h3>
+<p>This function allows users to export their selected antibodies for Gibson cloning. VGenes developed a graphical UI to preview all selected sequences for users to confirm. VGenes automatically checks the end of sequences, and the ORF correction. All sequence passed checked will be highlighted in green with a “Good” indicator. Two error messages, “Jend error” and “ORF error”, are highlighted in red to attract users’ attention. Users are allowed to directly edit sequences in the text edit to fix the Jend error or ORF error. Indicators will be automatically updated when users edit the corresponding sequences. At last, VGenes allows users to make their own decision: users can click “I think this sequence is OK” button to compulsorily set indicator of a sequence to “Good” even to ignore all error messages. After users confirmed all sequences, users should provide Gibson upstream and downstream connector sequences. After users click “Confirm”, VGenes will generated sequences for all records with indicator “Good” in a CSV file.</p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="img/fig60.png" style="max-width:50%" /></p>
+<p><img class="shot" alt="VGenes screenshot" loading="lazy" src="https://badges.toozhao.com/badges/01FM322FXTPCY4F15YQJT0J075/green.svg" /></p>
+        </article>
+      </div>
 
-        <img class="img" src="img/fig2.png" style="width: 50%">
-        <p class="text">On the other hand, VGenes also allows users to import records from processed results: 1) IgBlast result (outfmt 3) , 2) IMGT results. Last, VGenes also allow users to import records from CSV files exported by VGenes, or VGene database themselves. It enables merging multiple VGene DBs. For example, for a large study with multiple subjects, users can create individual VGenes DB for each subjects, and then merge them into a big database using “import from VDB”.</p>
+    </div>
+  </main>
 
-        <h3 class="text">Import from 10X VDJ</h3>
-        <p class="text">Here, we’d like to demonstrate the data import process using 10X single cell VDJ profiling results (BCR data). First, users should click “Browse” button to browse and determine the path of 10X single cell VDJ profiling results folder. Then VGenes will automatically locate the two required files: consensus.fasta and filtered_contig_annotations.csv. VGenes will pops up an error message if those two files cannot be found under current folder. After that, users are allowed to setup a uniform format for sequence names, e.g. adding prefix that indicating sample origin and/or adding chain type indicators. Last, users are required to choose species, currently only Human and Mouse are supported. After click “OK”, VGenes will start to process the input data. A progress bar will be popped up to indicate the progress.  </p>
-        <img class="img" src="img/fig3.png" style="width: 50%">
-
-        <h3 class="text">Import from Fasta files</h3>
-        <p class="text">Users are also allowed to import data from Fasta files. First, users should click “Browse” button to browse and determine the path of Fasta files. Users can either select multiple files at one time, or add multiple files one by one. Users are allowed to remove a file from current candidate list by a double click. The rest settings are as same as those in 10X VDJ page. BTW, file names will be used as prefix to all sequences to indicate sample origins and avoid sequence name redundancy. For example, sequences from file “../HA5.fasta” will have a prefix “HA5_”.   </p>
-        <img class="img" src="img/fig4.png" style="width: 50%">
-
-        <h3 class="text">Import from SEQ files</h3>
-        <p class="text">Users are also allowed to import data from SEQ files. First, users should click “Browse” button to browse and determine the path of SEQ file folder. Users can either select multiple folders at one time, or add multiple folders one by one. Users are allowed to remove a file from current candidate list by a double click. The rest settings are as same as those in 10X VDJ page. BTW, folder names will be users as prefix to all sequences to indicate sample origins and avoid redundancy. For example, sequences from folder “../S266Cloning” will have a prefix “S266Cloning _”.  </p>
-        <img class="img" src="img/fig5.png" style="width: 50%">
-
-        <h3 class="text">Import from CSV files or VGene DBs</h3>
-        <p class="text">Users are allowed to import records from CSV files or VGene DBs (VDB files). First, users should click “Browse” button to browse and determine the path of CSV files or VDB files. Users can either select multiple files at one time, or add multiple files one by one. Users are allowed to remove a file from current candidate list by a double click. Then just click “OK” to import. </p>
-        <img class="img" src="img/fig6.png" style="width: 80%">
-
-        <h3 class="text">Import from IgBlast or IMGT results</h3>
-        <p class="text">Users are allowed to import records from IgBlast or IMGT results. Users just need to provide the result files then click “OK”.</p>
-        <img class="img" src="img/fig7.png" style="width: 80%">
-
-      </li>
-      <li>
-        <a class="title">Database annotation- link your VDJ with multi-omics</a>
-        <p class="text">Users are allowed to annotate their VGenes databases with information from either multimodal profiling (e.g. transcriptome expression, clusters, antigen probe binding) or serological assays (e.g. antigen binding, neutralizing). This function connects V(D)J profiles with genotypic or phenotypic prosperities (especially for single cell data). </p>
-        <img class="img" src="img/fig8.png" style="width: 50%;  box-shadow: none;">
-
-        <p class="text">VGenes allows users to import annotation information from CSV files. The CSV file must contain a barcode column that indicate sequence identify. Users could open the annotation dialog by clicking the annotate icon on the toolbar on the main interface, or click Annotate->Import annotate from the menu. Users need to determine the “Anchor column” (barcode column) of the CSV file, and determine the barcode column in the VGenes DB. We pre-defined “Blank10 (10xBarcode)” of VGenes database as the barcode column. VGenes will annotate records by matching information from these columns. Then for all columns need to be imported, users can choose an existing column in VDB to annotate information in that column, or type a new column name to import information to a new column.  </p>
-        <img class="img" src="img/fig9.png" style="width: 70%">
-
-      </li>
-    </ul>
-    <h1>BCR/TCR analysis</h1>
-      <ul>
-        <li>
-          <a class="title">Information display</a>
-          <p class="text">VGenes integrates all information on a main UI with multiple tabs. </p>
-          
-          <h3 class="text">Basic information </h3>
-          <p class="text">VGenes display basic information of sequences on the “Record” tab. As shown in the following figure, basic information includes: </br>
-          • Sequence name </br>
-          • Gene type </br>
-          • V(D)J genes </br>
-          • Isotype </br>
-          • Barcodes </br>
-          • Transcriptome clusters </br>
-          • CDR3 details  </br>
-          • Clone pool information </br>
-          • Other details </br>
-          </p>
-          <img class="img" src="img/fig10.png" style="width: 70%">
-
-          <h3 class="text">Sequence details</h3>
-          <p class="text">VGenes display sequence details information on the “Sequence” tab. As shown in the following  figure, sequence details include:</br>
-          • Sequence name</br>
-          • Gene type</br>
-          • V(D)J genes</br>
-          • Isotype</br>
-          • DNA sequence</br>
-          • Amino acid sequence</br>
-          • DNA germline sequence</br>
-          • Amino acid germline sequence</br>
-          In addition to information display, this tab also allows users to click features (e.g.g V gene, D gene, J gene) to select sequence.
-          </p>
-          <img class="img" src="img/fig11.png" style="width: 70%">
-
-          <h3 class="text">IgBlast alignment</h3>
-          <p class="text">VGenes display IgBlast alignment for current sequence on the “IgBlast Alignment” tab. This page reveals all the details of V(D)J alignment, SHMs and V, D, J locus information. </p>
-          <img class="img" src="img/fig12.png" style="width: 70%">
-
-          <h3 class="text">Records grid view</h3>
-          <p class="text">VGenes displays all the records in a grid viewer on the “Database” tab. Users can browse more detailed information of their Ig genes. Users’ selection on the table viewer will be automatically synchronized to the tree viewer to the left, and vice versa. </p>
-          <img class="img" src="img/fig13.png" style="width: 70%">
-          <p class="text">We also integrated lots of functions in this tab page to facilitate data management.  </p>
-          <img class="img" src="img/fig14.png" style="width: 50%; box-shadow: none;">
-
-          <h3 class="text">Records table view</h3>
-          <p class="text">VGenes displays all details of current record in a table viewer on the “Table” tab. By checking the “Save my edits automatically” box, VGenes allows users to edit their records.</p>
-          <img class="img" src="img/fig15.png" style="width: 70%">
-
-        </li>
-        <li>
-          <a class="title">Records edit</a>
-          <p class="text">UUsers are allowed to edit their records in three ways: edit in table viewer, bulk edit, and advanced edit.  </p>
-          
-          <h3 class="text">Basic edit </h3>
-          <p class="text">Users can edit records directly in the table viewer (double click to edit, not recommended), or use our bulk edit function. For bulk edit, users should check all records they want to edit first. Then they should set the column name to be edited, the old value and new value. At last click “Bulk Edit” to apply the edit.</p>
-          <img class="img" src="img/fig16.png" style="width: 30%">
-
-          <h3 class="text">Advanced edit </h3>
-          <p class="text">Users are encouraged to edit their records using our advanced edit function. Users can active this function by clicking “Stat/Edit” on the “Record” and “Database” tabs. As shown in the following figures, for each existing value (or value range), users are allowed to update to a new value. Leaving new value blank means unchanged. Here we demonstrate the utility of this function by two examples: for non-numerical factors (e.g. Genetype, Isotype, clusters…), we update all isotypes into two broad categories: IgG/A and IgM/D; for numerical factors (e.g. number of mutations), we update values in different ranges into different levels. This function aims to help users to better and easier annotate their database.</p>
-          <img class="img" src="img/fig17.png" style="width: 70%">
-
-        </li>
-        <li>
-          <a class="title">Records search/match</a>
-          <p class="text">It’s important for users to identify all records have a specify property. We designed multiple functions for users to select their interested records. </p>
-          
-          <h3 class="text">Basic search </h3>
-          <p class="text">On the left-bottom corner, users can search records with given property. Users can simply select the search field (column), and type the target value, then click “Search” to search. All qualified records will be checked automatically. </p>
-          <img class="img" src="img/fig18.png" style="width: 30%">
-          <p class="text">To facilitate users’ operation, we also designed auto-complete functions for the search text field. As shown in below, users are allowed to type part of information and all matched values of current field will be displayed.  </p>
-          <img class="img" src="img/fig19.png" style="width: 30%">
-          
-          <h3 class="text">Record match</h3>
-          <p class="text">We developed a function for users to quickly locate all records that share same property with current sequence. Tow inputs for “Match” function will be automatically updated when users click most of fields on the “Record” tab. Then all qualified records will be checked on the tree viewer when users click “Match”. </p>
-          <img class="img" src="img/fig20.png" style="width: 30%">
-
-          <h3 class="text">Heavy chain (HC) and light chain (LC) pairing for single-cell data</h3>
-          <p class="text">Furthermore, we also provided a function for users to quickly locate all sequences that shares the same barcode with their selected records. This function allows users to quickly find the paired heavy/light chains. Users can click the pairing icon in the toolbar to match paired heavy/light chains for current checked records. If there is not records have been checked, this function will match paired records for current mouse pick (current record displayed in “record” tab). This function will check all qualified records and return a detailed list with how many paired records have been matched for each query record (as shown in the following figure).</p>
-          <img class="img" src="img/fig21.png" style="width: 50%">
-          <p class="text">VGenes also provides a function for users to identify paired HC/LCs and export them into a new database. Users can click the following icon in the toolbar to active this function.</p>
-          <img class="img" src="img/fig22.png" style="width: 10% ;box-shadow: none;">
-
-          <h3 class="text">Advanced search/match</h3>
-          <p class="text">Like we did for “advanced edit”, we developed advanced search/match function in VGenes too. Users are encouraged to search their records using our advanced search/match function. Users can active this function by clicking “Stat/Select” on the left-bottom corner of main UI. As shown in the following figures, users can check the checkboxes for values they want (left panel). Furthermore, for numerical field, for example number of mutations, users can click “this column is numerical” to display the distribution on a histogram, determine cutoffs to divide data into multiple ranges, and then check the ranges they want (right panel). Then users can click “Update checks” to update checks. As users may noticed, there are two different focuses on the top: “All records” and “Current checked records”. Users can focus on current check records to select records from current checks. This enables users to select their interested records using multiple filters.</p>
-          <img class="img" src="img/fig23.png" style="width: 70%">
-
-          <h3 class="text">Update search on graphical statistic</h3>
-          <p class="text">Users are also allowed to update selections on graphical statistic (pie chart, bar chart, box chart, scatter chart, VDJ combination heatmap). To enable this function, users should check the “Enable update Selection” box on “GraphicalStat” tab. Notably, this function is based on current selection by default, it will clear all checks if there is no qualified record from current checks. For example, users can click “IgM” on a pie chart to check all IgM records. Then users click “IgD” on the pie chart. Because there is no qualified record in current selections, the checked records will be reset. Then users should click “IgD” again to select all IgD records.</p>
-          <img class="img" src="img/fig24.png" style="width: 70%">
-        </li>
-        <li>
-          <a class="title">Graphical statistic</a>
-          <p class="text">We developed variety of functions for graphical statistic. These functions allow users to better understand and investigate their data. </p>
-          <img class="img" src="img/fig25.png" style="width: 50%;box-shadow: none;">
-
-          <h3 class="text">Pie chart</h3>
-          <img class="img" src="img/fig26.png" style="width: 50%;box-shadow: none;">
-
-          <h3 class="text">Bar chart</h3>
-          <img class="img" src="img/fig27.png" style="width: 50%;box-shadow: none;">
-          <img class="img" src="img/fig28.png" style="width: 50%;box-shadow: none;">
-          <img class="img" src="img/fig29.png" style="width: 50%;box-shadow: none;">
-
-          <h3 class="text">Box chart</h3>
-          <img class="img" src="img/fig30.png" style="width: 50%;box-shadow: none;">
-
-          <h3 class="text">Word cloud</h3>
-          <img class="img" src="img/fig31.png" style="width: 50%;box-shadow: none;">
-
-          <h3 class="text">River chart</h3>
-          <img class="img" src="img/fig32.png" style="width: 50%;box-shadow: none;">
-
-          <h3 class="text">Tree map</h3>
-          <img class="img" src="img/fig33.png" style="width: 50%;box-shadow: none;">
-
-          <h3 class="text">Scatter chart</h3>
-          <img class="img" src="img/fig34.png" style="width: 50%;box-shadow: none;">
-          <img class="img" src="img/fig35.png" style="width: 50%;box-shadow: none;">
-          <img class="img" src="img/fig36.png" style="width: 50%;box-shadow: none;">
-
-          <h3 class="text">Heatmap</h3>
-          <img class="img" src="img/fig37.png" style="width: 50%;box-shadow: none;">
-
-          <h3 class="text">V(D)J combination heatmap</h3>
-          <img class="img" src="img/fig38.png" style="width: 50%;box-shadow: none;">
-
-          <h3 class="text">Sankey diagram</h3>
-          <img class="img" src="img/fig39.png" style="width: 50%;box-shadow: none;">
-
-          <h3 class="text">Sequence logo</h3>
-          <img class="img" src="img/fig40.png" style="width: 50%;box-shadow: none;">
-        </li>
-
-        <li>
-          <a class="title">Clonal analysis</a>
-          <p class="text">VGenes helps users to identify B cell clones, perform phylogenic analysis and other clonal analysis.  </p>
-          <img class="img" src="img/fig41.png" style="width: 30%;box-shadow: none;">
-
-          <h3 class="text">Identify clones</h3>
-          <p class="text">We developed function in VGenes to identify B cell clones. In brief, this clone classifier uses the following criteria to classify BCR sequences into different clones: members of a clone should share same IGHV and IGHJ gene, and their CDR3 gene should have same length. Users can active this function by clicking Tools->Find Clonal. Users can only check interested records, then the “Find clonal” functions will be only applied on those checked records.
-          </p>
-          <img class="img" src="img/fig42.png" style="width: 40%;box-shadow: none;">
-
-          <h3 class="text">Clone details</h3>
-          <p class="text">We also developed UI to display details of B cell clones. On “Clone” tab, all identified B cell clones are listed to the left, allowing users to select to show their details: clone members, V, D, J usage, CDR3 length, number of members, and gene types. Users are also allowed to do some graphical statistic within selected clone. Furthermore, users can click “check all” button to check all members of this clone for further analysis.</p>
-          <img class="img" src="img/fig43.png" style="width: 70%">
-
-          <h3 class="text">Identify potential public clones </h3>
-          <p class="text">VGenes allows users to identify potential public clones by determining a field that contains subject/batch/dataset information. To active this function, users can click “Tools->IdentifyPublicClone” in menu, or just click “Find Public” button in “Clones” tab. As shown in the following figure, all potential “public clones” (clones that across multiple subjects/batches/datasets) were highlighted in red so that users can further check the details.</p>
-          <img class="img" src="img/fig44.png" style="width: 70%">
-
-          <h3 class="text">Ig phylogeny for clones </h3>
-          <p class="text">After B cell clones were identified, users are allowed to perform phylogenetic analysis for their interested clones. VGenes builds Ig phylogeny for selected clones using RAxML, a maximal likely-hood analysis tool (https://cme.h-its.org/exelixis/web/software/raxml/). </p>
-          <img class="img" src="img/fig45.png" style="width: 70%">
-          <p class="text">We also noticed that there are some Ig phylogeny specific tools available in research field, for example IgPhyML (http://evolve.zoo.ox.ac.uk/Evolve/IgPhyML.html). We developed functions to parse and visualize results from IgPhyML. Users should switch to “Load IgPhyML” tab under “Ig phylogeny” tab, then click “Load IgPhyML results” button to choose IgPhyML output file. Users also allowed to check “open on a pop-up window” to visualize trees on a pop-up window. </p>
-          <img class="img" src="img/fig46.png" style="width: 70%">
-
-          <h3 class="text">Sequence analysis for clones</h3>
-          <p class="text">We developed powerful functions for users to further investigate sequences and alignments of clone members. Users can easily access sequence logos and multiple sequence alignment of all members of any specific clone with a few click.</p>
-          <img class="img" src="img/fig47.png" style="width: 70%">
-
-          <h3 class="text">Investigation of both HC and LC of clones </h3>
-          <img class="img" src="img/fig48.png" style="width: 50%;box-shadow: none;">
-        </li>
-
-        <li>
-          <a class="title">Antibody mutational analysis</a>
-          <p class="text">VGenes allows users to perform mutational analysis for their sequences</p>
-          
-          <h3 class="text">Mutational load analysis</h3>
-          <p class="text">VGenes counts SHMs separately for each region of V genes, and allows users to perform statistical analysis on SHM of these regions.</p>
-          <img class="img" src="img/fig49.png" style="width: 70%">
-          <p class="text">VGenes also can display all detail counts on a table.</p>
-          <img class="img" src="img/fig50.png" style="width: 70%">
-
-          <h3 class="text">Inferring SHM targeting models (still under development)</h3>
-          <p class="text">VGenes also infers SHM targeting models for selected BCR sequences. </p>
-          <img class="img" src="img/fig51.png" style="width: 70%">
-        </li>
-
-        <li>
-          <a class="title">Antibody selection and cloning</a>
-          <p class="text">VGenes designed a variety of functions to help users to select qualified antibody candidates efficiently and effectively. For conventional BCR datasets, VGenes allows users to select their interested subsets using any criteria or combination of multiple criteria, and then investigate their V(D)J combinations, CDR3 diversities, and clonal expansions to determine qualified antibody candidates for further experimental characterization. This workflow is particularly powerful and efficient by taking advantage of novel multimodal BCR datasets with antigen probes.  </p>
-          <p class="text">VGenes implemented a group of search and match functions designed for multimodal BCR data to facilitate users to focus on their interested subsets (e.g. antigen-specific B cells, B cells with high SHMs, naïve-like B cells) and explorer more about genetic preference and CDR3 diversities. Furthermore, we also developed an advanced graphical selector for users to apply multiple filtering criteria, allowing an effective selection of interested records from the multimodal datasets that have more than 100 different features. This selector is capable of visually selecting both numerical (numbers, e.g. number of SHMs, counts of antigen-probe binding, CDR3 length) and non-numerical (categories, factors, and levels, e.g. isotype, mRNA cluster, gene type) properties, allowing more flexibility and higher efficiency. </p>
-          
-          <h3 class="text">Antibody candidates selection</h3>
-          <p class="text">By adding antigen-probe binding to the searching criteria, VGenes helps users to rapidly select those candidates that most likely to be having high affinity and neutralizing. For example, using a combination of criteria of NP negative + Spike positive + IgA/G in a COVID-19 BCR dataset to select antibody candidates.  </p>
-          <img class="img" src="img/fig52.png" style="width: 70%;box-shadow: none;">
-
-          <h3 class="text">HC and LC pairing and cleaning</h3>
-          <p class="text">For single-cell datasets, after selected a subset of heavy chains, VGenes provides a function to help users to pair heavy chains (HC) with their light chains (LC) for the complete genome of antibodies. VGenes also helps users to easily check and filter out all improper B cell records (e.g. unpaired HC and LC, doublets, and multiplets) by investigating the number of HC and LC that share the same barcode. </p>
-          <img class="img" src="img/fig53.png" style="width: 70%;box-shadow: none;">
-
-          <h3 class="text">Sampling</h3>
-          <p class="text">VGenes integrated three sampling methods for both bulk BCR data (sampling from BCR sequences, usually heavy chain) and single-cell BCR data (sampling from HC and LC pairs). VGenes allows users to determine all candidates by either checking all individual sequences or pairing HCs and LCs for complete antibody genome. After users determined candidates for sampling, three sampling methods, random sampling, stratified sampling, and representative sampling, are implemented for users to choose according to their requirement. In random sampling, VGenes randomly pick a user-specified number of samples. In stratified sampling, users are allowed to determine a group factor, then randomly sample from each group of the group factor. VGenes allows users to set a fixed or scaled sample size for each group. In representative sampling, we adopted an sampling algorithm from a previous study that can select representative samples by balancing multiple factors. This algorithm has three key steps: vectorizing, distancing, and clustering. Vectorizing step collects values of selected factors for each sample, and packs them into a vector. This step also normalize different factors to balance the contribution of each factor, avoiding the bias due to differences in magnitudes of measurements. The distancing step calculates pairwise numerical distances from the vectors. As there are two types of factors in VGenes, numerical factor and none-numerical factor, we designed different models to quantify differences of different factors. In brief, for numeric factors, the difference between two values is considered as their difference. For none-numeric factors, a binary system was applied: 0 indicates no difference and 1 indicates difference. Then the distance between any two sample will be calculated using a L2 norm (Euclidian distance) from the vector of difference. Using the pairwise distance matrix, clustering step clusters all samples into a user-specified number of clusters using K-medoids algorithm. Then VGenes considers all clusters centers as selected samples. VGenes also allows users to determine a few important factors that need to be comprehensively sampled (100% coverage requirement). For details about this representative sampling workflow please refer to a previous study. </p>
-          <img class="img" src="img/fig54.png" style="width: 70%;box-shadow: none;">
-          <img class="img" src="img/fig55.png" style="width: 70%">
-          <p class="text">After sampling, users are allowed to click “Update candidate list from sampling results” (paired HC/LC mode) or “Select my sampling results in VGenes” (individual sequence mode) to apply sampling results to the candidate list or tree selection for further steps.</p>
-
-          <h3 class="text">Antibody cloning</h3>
-          <p class="text">For paired HC/LC antibodies, users are allowed to pair them and check the sequence in a candidate list table.  </p>
-          <img class="img" src="img/fig56.png" style="width: 50%";box-shadow: none;>
-          <p class="text">Users can choose “Sequence for Gibson Clone” from right bottom corner and click the button to the left to open the dialog for antibody sequences generation. This function will prioritizes paired HC/LC antibodies in the HC/LC page. If there is no sequences in the candidate list, this function will try to pull all checked sequences. </p>
-          <p class="text">While sequences are loaded, VGenes checks all details of BCR sequences, including J-end sequence, translated sequences, and open reading frame, and highlights all issues with a red flag. Users are allowed to manually edit their sequences, and VGenes will automatically re-check users’ edits and turn the flag to green if the inspection passes.  </p>
-          <p class="text">There are two common red flags: “Jend error” and “ORF error”. “Jend Errors” means the end of J gene is not correct, usually because of 1 or 2 extra nucleotides of the V(D)J sequence, users can just simply delete them. The translated AA, Jend info and the sequence check flag will be automatically updated. For Heavy chain, we define a 6-mer pattern “TCCTCA” as acceptable J-end and will highlight all different J-ends to notice users for a further check. For light chains, we define 6-mer patterns “TCGAAC”,  “ATTAAA”,  “ATCAAA” for kappa chain and define a 6-mer pattern “GTCCTA” for lambda chain as acceptable J-end. Notably, synonymous mutations were observed in the last six nucleotides of BCR genes, for example, “TCATCA” or “TCCTCG” instead of “TCCTCA” for heavy chains. For those cases, VGenes will highlight them and allows users to determine to whether accept or exclude them. Users can click "I think this sequence is OK" button on the top to make the flag green manually if they think the sequence is OK. “ORF error” means VGenes found something wrong in the translated AA sequence, so we suggest users check if there is any ambitious nucleotide in your sequence, or the beginning of VDJ sequence missed 1 or 2 nucleotides so that the ORF is wrong. The UI of Gibcon clone page is linked with the main VGenes page, therefore selections on main page will be automatically updated when users click a record on Gibson clone page. This feature is designed to facilitate users to check the sequence details for solving “ORF error” issue.  For “ORF error” issues, users can click and these records and investigate their IgBlast alignment on the main page to figure out if they need to fill the missed 1 or 2 (or delete the extra 1 or 2) nucleotides in the beginning of sequence to make sure the V(D)J sequence is correctly translated. </p>
-          <p class="text">Users are also allowed to manually turn the flag of a specific sequence to green if they are confident with the current sequence. After the sequence inspection, users should provide Gibson upstream and downstream connector sequences. VGenes currently supports three expression vectors: Gibson AbVec, HT-AbVec, and AbVec classic. The connector sequences of these vectors are also customizable for better compatibility with users’ own cloning systems. Users can directly edit on the text editors to apply their own sequences for vectors. Users can click “Save” button to save the customized setting for later use. </p>
-          <p class="text">After users click “Confirm”, VGenes will generated sequences for all records with indicator “Good” in a CSV file or FASTA file.  </p>
-          <img class="img" src="img/fig57.png" style="width: 50%";box-shadow: none;>
-
-          <p class="text">VGenes automatically added 5’ and 3’ connector sequences to all BCR sequences. All nucleotides of connector sequences are in lower case and all nucleotides of BCR sequences are in upper case. As shown in the following example:</p>
-
-          <p class="text" style="font-family: Courier;">
-            >HA5_48_H1</br>
-            <b>atcctttttctagtagcaactgcaaccggtgtacattcc</b>CAGATCCAGCTGGTGCAGTCTGGGGCTGAG ... AGGGAACCCTGGTCACCGTCTCCTCA<b>gcgtcgaccaagggcccatcggtcttcc</b> 
-          </p>
-        </li>
-      </ul>
-
-      <h1>Export data</h1>
-      <ul>
-        <li>
-          <a class="title">FASTA sequences</a>
-          <p class="text">Users are allowed to export FASTA sequences for selected records. Users can export: </br>
-          1)  nucleotide sequences </br>
-          2)  amino acid sequences </br>
-          3)  nucleotide germline sequences </br>
-          4)  amino acid germline sequences </br>
-          </p>
-          <img class="img" src="img/fig58.png" style="width: 50%">
-        </li>
-        <li>
-          <a class="title">AbVec cloning PCR report</a>
-          <p class="text">Cloning report for AbVec cloning PCR primers for selected sequences.</p>
-          <img class="img" src="img/fig58.png" style="width: 50%">
-        </li>
-        <li>
-          <a class="title">Sequence summary report</a>
-          <p class="text">A summarized report for selected sequences. It includs the following key information:Name, Project, Vgene, Dgene, Jgene, Vlocus, Jlocus, Productivity, IgBLASTmutationcount, CDR3DNA, CDR3peptide, CDR3length, CDR3isoelectricpoint, ClonalPool, Isotype, Sequence, SharedName. </p>
-          <img class="img" src="img/fig58.png" style="width: 50%">
-        </li>
-        <li>
-          <a class="title">Heavy/Light chain pairs report</a>
-          <p class="text">This function will match paired heavy chain (HC) and light chain (LC) according to their barcode information for selected records. Only HC/LC pairs have 1 HC and 1 LC will be exported. HC/LC pairs have multiple HCs or LCs will be excluded. </p>
-          <img class="img" src="img/fig58.png" style="width: 50%">
-        </li>
-        <li>
-          <a class="title">CSV format full records</a>
-          <p class="text">This function will export all detailed information for selected records in CSV file. </p>
-          <img class="img" src="img/fig58.png" style="width: 50%">
-        </li>
-        <li>
-          <a class="title">Amino Acid mutations report</a>
-          <p class="text">This function will count and export number of amino acid mutations for selected sequences in CSV format. </p>
-          <img class="img" src="img/fig59.png" style="width: 50%">
-        </li>
-        <li>
-          <a class="title">Gibson Cloning sequence report</a>
-          <p class="text">This function allows users to export their selected antibodies for Gibson cloning. VGenes developed a graphical UI to preview all selected sequences for users to confirm. VGenes automatically checks the end of sequences, and the ORF correction. All sequence passed checked will be highlighted in green with a “Good” indicator. Two error messages, “Jend error” and “ORF error”, are highlighted in red to attract users’ attention. Users are allowed to directly edit sequences in the text edit to fix the Jend error or ORF error. Indicators will be automatically updated when users edit the corresponding sequences. At last, VGenes allows users to make their own decision: users can click “I think this sequence is OK” button to compulsorily set indicator of a sequence to “Good” even to ignore all error messages. </br> After users confirmed all sequences, users should provide Gibson upstream and downstream connector sequences. After users click “Confirm”, VGenes will generated sequences for all records with indicator “Good” in a CSV file. </p>
-          <img class="img" src="img/fig60.png" style="width: 50%">
-        </li>
-      </ul>
-
-      <img src="https://badges.toozhao.com/badges/01FM322FXTPCY4F15YQJT0J075/green.svg" />
-</div>
-</div>
-</div>
-
-
-
-<!-- dynamically load mathjax for compatibility with self-contained -->
-<script>
-  (function () {
-    var script = document.createElement("script");
-    script.type = "text/javascript";
-    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
-    document.getElementsByTagName("head")[0].appendChild(script);
-  })();
-</script>
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; Wilson Lab, Weill Cornell Medicine</span>
+      <span><a href="troubleshooting.html">Installation help</a> · <a href="https://github.com/WilsonImmunologyLab/VGenes/issues" target="_blank" rel="noopener">Report an issue</a> · <a href="https://github.com/WilsonImmunologyLab/VGenes" target="_blank" rel="noopener">Source code</a></span>
+      <img src="https://badges.toozhao.com/badges/01FM322FXTPCY4F15YQJT0J075/green.svg" alt="visitor counter" loading="lazy">
+    </div>
+  </footer>
 
 </body>
 </html>
